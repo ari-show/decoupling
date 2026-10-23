@@ -7,6 +7,8 @@
 | JIMA 2026 提案方向 | [jima2026/proposal_direction.md](jima2026/proposal_direction.md) | 2-Exp-36〜40 で確定した主張・主表・題目/400字概要ドラフト・予稿構成・旧数値の修正原則の正本 |
 | JIMA 2026 Q&A | [jima2026/qa_global_component.md](jima2026/qa_global_component.md) | 「なぜ4成分か／全期間成分は空ではないか」への回答。$g_i$ は識別のアンカーであり形は day/hour/interaction が担うことを 2-Exp-40/43/44 の数値で示す |
 | JIMA 2026 発表ストーリー | [jima2026/presentation_story.md](jima2026/presentation_story.md) | 当日の語り順（13枚）。潜在表現を出発点に置き、中心化を「潜在を読める単位に固定する条件」として提示する再構成。考察は 2-Exp-44/47/49/50 の「潜在経由だからできること」4点。想定質問6件と言ってよい/いけない線引き |
+| JIMA 2026 発表ストーリー | [jima2026/presentation_story.md](jima2026/presentation_story.md) | 考察に使う「潜在経由だからできること」4点（§4）と想定質問6件（§6）。語り順の提案（§1・§2）は当日スライドに既に実装済みのため役目を終えた |
+| JIMA 2026 スライド差分レビュー | [jima2026/slide_gap_review.md](jima2026/slide_gap_review.md) | 当日スライド（jima-presen.pdf, 64頁）とリポジトリの認識のずれ。基準値の記載誤り・合成データ表の行混在・旧条件の数値という訂正3件と、240 epoch で崩れる主張3件。考察スライド案と作業優先順 |
 
 ## 今後のスケジュール（2026-08-22時点）
 
