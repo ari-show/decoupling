@@ -6,6 +6,7 @@
 | JIMA 2026年秋季大会 | [jima2026/schedule.md](jima2026/schedule.md) | 発表申込（題目＋400字概要）は 2026-08-31、予稿PDFは 2026-09-28、対面開催は 10-23〜25（姫路）。 |
 | JIMA 2026 提案方向 | [jima2026/proposal_direction.md](jima2026/proposal_direction.md) | 2-Exp-36〜40 で確定した主張・主表・題目/400字概要ドラフト・予稿構成・旧数値の修正原則の正本 |
 | JIMA 2026 Q&A | [jima2026/qa_global_component.md](jima2026/qa_global_component.md) | 「なぜ4成分か／全期間成分は空ではないか」への回答。$g_i$ は識別のアンカーであり形は day/hour/interaction が担うことを 2-Exp-40/43/44 の数値で示す |
+| JIMA 2026 発表ストーリー | [jima2026/presentation_story.md](jima2026/presentation_story.md) | 当日の語り順（13枚）。潜在表現を出発点に置き、中心化を「潜在を読める単位に固定する条件」として提示する再構成。考察は 2-Exp-44/47/49/50 の「潜在経由だからできること」4点。想定質問6件と言ってよい/いけない線引き |
 
 ## 今後のスケジュール（2026-08-22時点）
 
