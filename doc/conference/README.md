@@ -10,6 +10,7 @@
 | JIMA 2026 発表ストーリー | [jima2026/presentation_story.md](jima2026/presentation_story.md) | 考察に使う「潜在経由だからできること」4点（§4）と想定質問6件（§6）。語り順の提案（§1・§2）は当日スライドに既に実装済みのため役目を終えた |
 | JIMA 2026 スライド差分レビュー | [jima2026/slide_gap_review.md](jima2026/slide_gap_review.md) | 当日スライド（jima-presen.pdf, 64頁）とリポジトリの認識のずれ。基準値の記載誤り・合成データ表の行混在・旧条件の数値という訂正3件と、240 epoch で崩れる主張3件。考察スライド案と作業優先順 |
 | JIMA 2026 質疑対策 | [jima2026/qa_rehearsal.md](jima2026/qa_rehearsal.md) | 質疑5分用。学習量・なぜNN・再構成か予測か・欠品・回転不定性・実務応用の6群26問の返し（1行目をそのまま言う形）。禁句9件と直前に見る5行 |
+| JIMA 2026 Q&A | [jima2026/qa_global_component.md](jima2026/qa_global_component.md) | 「なぜ4成分か／全期間成分は空ではないか」への回答。$g_i$ は識別のアンカーで、MAE だけを改善し RMSE と bias は悪化させること、繁忙度の識別には使えないことを 2-Exp-40/43/44 の数値と図で示す |
 
 ## 今後のスケジュール（2026-08-22時点）
 
