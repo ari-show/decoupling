@@ -232,6 +232,8 @@ calendar では seed 間 SD が小さくなった（0.00110 → 0.00067。同じ
 
 ## 実装上の注意
 
-本実験のコードは main の `aa49560` から分岐したブランチで実行した。実行後に main（2-Exp-50〜57 を含む）を
-マージした。main 側の変更（`day_encoder` / `hour_encoder` 引数、`UnifiedDecompositionResidualModel` など）は
-既定値で旧構造（GRU / MLP）を保ち、`data.py` には変更がないので、本実験の config の挙動は変わらない。
+本番は main の 2-Exp-49 時点（`184be39`）のコードに本 PR の変更を加えた状態で実行し、その後ブランチを
+最新の main（2-Exp-50〜57 を含む）に rebase した。main 側の変更（`day_encoder` / `hour_encoder` 引数、
+`UnifiedDecompositionResidualModel` など）は既定値で旧構造（GRU / MLP）を保ち、`data.py` には変更がない。
+rebase 後のコードで seed 17 の `output_decomp_centered` を 2 scenario とも再実行し、corrected MAE
+（window_index 0.048570、calendar 0.050388）と best / stopped epoch が rebase 前と完全に一致することを確認した。
