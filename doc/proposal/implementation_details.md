@@ -138,8 +138,37 @@ x ─┬─ GlobalEncoder ─ z_g ─ global_head ─ g ────────
   - 潜在ベクトルにかけるもので、出力成分にはかけない。$z_u$ は対象外。
 - **損失**: 観測セルでの残差の L1（MAE）+ 0.01 × 直交ペナルティ。bias 系ペナルティ・swap 正則化はいずれも重み 0 / 無効。
 
-## 4. 確認方法
+## 4. 学習設定
+
+2-Exp-40 の設定（[configs/2-Exp-40_jima_main_results_freshretailnet.json](../../configs/2-Exp-40_jima_main_results_freshretailnet.json)）。
+本番 10 run（dim10/dim4 × 5 seed）が保存した config は、出力先以外すべてこのファイルと一致する。
+
+| 項目 | 値 | 実装 |
+|---|---|---|
+| データ | train 6000 / valid 1500 / test 1500 系列（`validation_source: train_holdout`） | §1.2 |
+| Optimizer | AdamW、lr 1e-3、weight decay 1e-4 | [residual_experiments.py:1393](../../src/decoupled_ts/residual_experiments.py) |
+| 学習率スケジューラ | なし（lr 一定） | — |
+| バッチサイズ | 128（train は毎 epoch シャッフル） | `make_loader`（[train.py:50](../../src/decoupled_ts/train.py)） |
+| 勾配クリップ | L2 ノルム 1.0（`clip_grad_norm_`） | [residual_experiments.py:378](../../src/decoupled_ts/residual_experiments.py) |
+| 混合精度 | AMP 有効（CUDA のとき） | `autocast_context` |
+| epoch | 最大 60 | — |
+| early stopping | `selection_metric = valid_loss_residual_reconstruction`（validation の観測セル L1）が 8 epoch 改善しなければ停止（`min_delta = 0`） | [residual_experiments.py:1409](../../src/decoupled_ts/residual_experiments.py) |
+| 評価に使う重み | validation 損失が最良の epoch のチェックポイントを読み戻して test を評価 | 同上 |
+| Dropout | 0.1（出力 head のみ。エンコーダには無い） | §3 |
+| 損失 | 観測セルの残差 L1 + 0.01 × 潜在の共分散ペナルティ。他の正則化（bias 系・swap・中心化ペナルティ）は 0 / 無効 | §3.1 |
+| seed | 17, 23, 31, 47, 59。`reset_seed_per_variant: true` で variant ごとに `random` / `numpy` / `torch` の seed を戻す | `seed_everything` |
+| 決定性 | cuDNN の決定論モードは設定していない（GPU では同じ seed でも完全には再現しない可能性がある） | — |
+| DataLoader | `num_workers = 2`、`pin_memory = true` | — |
+
+calibration（`output_decomp_centered_calibrated` のみ。学習後の処理で、学習自体は `output_decomp_centered` と同じ）:
+
+- `mode: validation_mae_grid`（[residual_experiments.py:565](../../src/decoupled_ts/residual_experiments.py)）。
+- validation の観測セルで $\hat r' = \alpha \hat r + \beta$ の MAE が最小になる $\alpha$ を探す。候補は 0.0〜1.2（0.1 刻み）。$\beta$ は各 $\alpha$ での誤差の中央値。
+- 選んだ $(\alpha, \beta)$ を test に適用し、validation の |残差| の 99.5% 分位点で $\hat r'$ をクリップする。
+
+## 5. 確認方法
 
 - パラメータ数: `OutputDecompositionResidualModel(13, 28, 24, 160, ...)` を生成して `numel` を合計した。
+- 学習設定: 上記 config と、本番 10 run の `dim*_seed_*_config.json` を項目ごとに比較した。
 - 値域・NaN・観測率・系列の重複・曜日の位相: 上記キャッシュの `x`, `mask`, `static_ids` を直接集計した。
   系列の重複は `static_ids` の (`store_id`, `product_id`) で照合した。
