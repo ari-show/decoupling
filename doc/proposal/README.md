@@ -288,6 +288,7 @@ synthetic では interaction の必要性を確認できたが、FreshRetailNet 
 - [related_work_and_improvement.md](related_work_and_improvement.md): 周辺研究の整理、現状課題、改良方針
 - [formulation.md](formulation.md): 基準値 $b$、残差 $y-b$、平均ゼロ制約の定式化
 - [paper_direction.md](paper_direction.md): 6 月末原稿に向けた主張の再整理
+- [implementation_details.md](implementation_details.md): 主提案の実装仕様（共変量・欠品処理・基準成分・エンコーダ構造・中心化/直交制約の接続）と要対応点
 - [theory.md](theory.md): 数理的な保証、識別可能性、収束の考え方
 - [experiments.md](experiments.md): 論文レベルに必要な実験一覧
 - [schedule.md](schedule.md): 実験と執筆のスケジュール
