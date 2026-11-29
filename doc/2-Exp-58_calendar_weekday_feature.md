@@ -149,4 +149,89 @@ window_index は従来と同じ命名（タグなし）のキャッシュを使�
 
 ## 本番結果
 
-（本番実行後に追記する）
+2026-11-29 にローカル GPU（RTX 5060 Ti）で窓内 40 run・未来日 30 run を実行し、すべて完走した
+（窓内 約 18 分、未来日 約 13 分）。集計は `scripts/analyze_2_exp_58_calendar_weekday.py`、
+数値は [figures/2-Exp-58/paired.json](../figures/2-Exp-58/paired.json)。
+表の値は 5 seed の平均 ± SD、差は seed ごとの paired 差（calendar − window_index）の平均 ± SD。
+
+### 健全性と再現性（成功条件 1・2）
+
+- **健全性: 満たした。** `empirical_anova_main_effects` は窓内・未来日とも、全指標で 2 scenario が完全に一致した
+  （差の最大絶対値 0）。曜日チャネル以外の入力は変わっていない。
+- **再現性: 満たした。** `window_index` の窓内 run は、2-Exp-40 dim10 と全 seed・全 variant で
+  corrected MAE が小数 5 桁まで一致し、best / stopped epoch も一致した（centered 0.04828 ± 0.00032）。
+
+### 窓内再構成（H1）
+
+| variant | window_index | calendar | 差（cal − win） | calendar が小さい seed |
+|---|---:|---:|---:|---:|
+| `output_decomp_no_center` | 0.05422 ± 0.00214 | 0.05291 ± 0.00456 | −0.00132 ± 0.00604 | 4/5 |
+| **`output_decomp_centered`** | **0.04828 ± 0.00032** | **0.04859 ± 0.00102** | **+0.00031 ± 0.00092** | **2/5** |
+| `output_decomp_centered_calibrated`（calibrated MAE） | 0.04878 ± 0.00031 | 0.04904 ± 0.00104 | +0.00026 ± 0.00097 | 2/5 |
+
+指標: corrected cell MAE（calibrated 行のみ calibrated corrected MAE）。
+
+centered の seed ごとの差は +0.00182 / −0.00057 / −0.00027 / +0.00033 / +0.00023（seed 17, 23, 31, 47, 59）。
+平均差の大きさ 0.00031 は window_index の seed SD 0.00032 以内で、符号も揃わない（2/5）。
+calendar 側の平均を押し上げているのは seed 17 の 1 本（0.05039）で、この run は epoch 19 で best を取り
+27 で停止した（他の calendar run は best 24〜60）。曜日の違いというより、早期停止のばらつきと読める。
+
+補助指標の差（centered）: WAPE +0.0052 ± 0.0156、top10 MAE −0.00007 ± 0.00363、bias +0.011 ± 0.064。いずれも符号が揃わない。
+
+**判定: H1 は支持された（影響なし）。** 窓内の主結果は曜日特徴の不具合の影響を受けていない。
+
+### 未来日（H2）
+
+| variant | window_index | calendar | 差（cal − win） | calendar が小さい seed |
+|---|---:|---:|---:|---:|
+| `empirical_anova_main_effects` | 0.05829 | 0.05829 | 0 | — |
+| `output_decomp_no_center` | 0.05910 ± 0.00361 | 0.05724 ± 0.00290 | −0.00186 ± 0.00388 | 3/5 |
+| **`output_decomp_centered`** | **0.05482 ± 0.00110** | **0.05438 ± 0.00067** | **−0.00044 ± 0.00127** | **4/5** |
+
+指標: `future_corrected_cell_mae`（窓末尾 2 日の観測セル）。未来日の baseline MAE は 0.07188。
+
+centered の seed ごとの差は −0.00020 / −0.00073 / +0.00124 / −0.00023 / −0.00229。
+calendar は 4/5 seed で小さいが、平均差 0.00044 は window_index の seed SD 0.00110 より小さく、
+事前に決めた「差し替え候補」の条件（4/5 以上かつ $\bar\Delta < -s$）を満たさない。
+平均差の大部分は seed 59（window_index が epoch 15 で best・23 で停止し 0.05672 と悪かった run）による。
+seed 59 を除くと差は −0.00020 / −0.00073 / +0.00124 / −0.00023 で、方向は揃わない。
+
+calendar では seed 間 SD が小さくなった（0.00110 → 0.00067。同じ run の可視日（context）MAE の SD も 0.00164 → 0.00080）。
+ただし 5 seed では SD の差を検定できるほどの数がなく、傾向として記録するにとどめる。
+
+**判定: H2 は支持されなかった。** 方向は calendar 寄り（4/5）だが、効果は seed 間のばらつき以内である。
+
+### 収束（参考）
+
+主提案 centered で上限 60 epoch に達した run（patience による停止が起きなかった run）:
+窓内 calendar 3/5（seed 23, 31, 59）、未来日 window_index 2/5（seed 17, 47）、未来日 calendar 1/5（seed 17）。
+窓内 window_index は 0/5（2-Exp-40 と同じ）。上限到達の run は best epoch が 54〜60 で、
+最後まで改善が続いていた可能性がある。ただし上限到達は両 scenario に散らばっており、
+一方の scenario だけが学習不足で不利になっているわけではない。上の判定はこの留保つきとする。
+
+## 結論
+
+1. 曜日特徴は、train/valid の窓（0 日目 = 木曜）と test の窓（0 日目 = 水曜）で 1 日ずれていた。
+   本 PR で `dataset.weekday_source: "calendar"` として修正した。
+2. 修正しても、**主提案 `output_decomp_centered` の結果は窓内・未来日とも seed 間のばらつきの範囲でしか変わらない**
+   （窓内 +0.00031 ± 0.00092、未来日 −0.00044 ± 0.00127）。
+   曜日の情報は `holiday_flag`（週末・祝日で 1、暦どおり）にも入っており、窓内では日エンコーダがその日の残差を
+   直接読むため、曜日特徴の重みがもともと小さいと考えられる。
+3. 経験的 ANOVA は曜日特徴を使わないので完全に一致し、比較表のうち ANOVA 行は影響を受けない。
+
+### JIMA 主表への判断材料
+
+- **主表は差し替えない（据え置き）。** 2-Exp-40 の数値（window_index）はそのまま使える。
+  差し替えても、主提案の数値が seed SD 以内で動くだけで、行の順位・結論は変わらない。
+- 原稿・発表で実装の詳細を問われた場合は、「曜日特徴は窓内の日番号から作っていたが、暦の曜日に直しても
+  主結果は seed 間のばらつきの範囲でしか変わらない（2-Exp-58）」と答えられる。
+- 今後の新しい実験の config では `weekday_source: "calendar"` を明示することを推奨する
+  （既定値は既存実験の再現性のため `window_index` のまま）。
+- 未来日での calendar の改善傾向（4/5 seed、SD の縮小）は、seed を増やすか、
+  曜日特徴を外した ablation と組み合わせれば確認できる。主張に使うなら別実験とする。
+
+## 実装上の注意
+
+本実験のコードは main の `aa49560` から分岐したブランチで実行した。実行後に main（2-Exp-50〜57 を含む）を
+マージした。main 側の変更（`day_encoder` / `hour_encoder` 引数、`UnifiedDecompositionResidualModel` など）は
+既定値で旧構造（GRU / MLP）を保ち、`data.py` には変更がないので、本実験の config の挙動は変わらない。
