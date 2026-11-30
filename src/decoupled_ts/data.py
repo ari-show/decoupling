@@ -90,11 +90,21 @@ def _as_hours(value: Any) -> list[float]:
     raise ValueError(f"cannot parse hourly list: {value!r}")
 
 
-def _time_features(day_index: int) -> np.ndarray:
+WEEKDAY_SOURCES = ("window_index", "calendar")
+
+
+def _time_features(day_index: int, weekday: int | None = None) -> np.ndarray:
+    """Hour-of-day and day-of-week sin/cos features for one day (4 x 24).
+
+    ``weekday`` is the calendar day of week (Monday=0). When it is omitted the
+    legacy behaviour is kept: the day of week is the position of the day in the
+    history window (``day_index % 7``), which is not aligned with the calendar
+    and shifts between windows that start on different dates.
+    """
     hours = np.arange(24, dtype=np.float32)
     hour_sin = np.sin(2 * np.pi * hours / 24.0)
     hour_cos = np.cos(2 * np.pi * hours / 24.0)
-    dow = day_index % 7
+    dow = day_index % 7 if weekday is None else int(weekday) % 7
     dow_sin = np.full(24, np.sin(2 * np.pi * dow / 7.0), dtype=np.float32)
     dow_cos = np.full(24, np.cos(2 * np.pi * dow / 7.0), dtype=np.float32)
     return np.stack([hour_sin, hour_cos, dow_sin, dow_cos], axis=0)
@@ -152,6 +162,7 @@ def frame_to_examples(
     forecast_windows = int(cfg.get("forecast_windows", 2))
     history_days = series_days - forecast_windows
     series_start_offset = int(cfg.get("series_start_offset", 0))
+    weekday_source = _weekday_source(cfg)
 
     examples: list[SeriesExample] = []
     skipped_examples = 0
@@ -210,7 +221,11 @@ def frame_to_examples(
             channels.append(repeated)
             masks.append(np.ones(history_days * 24, dtype=np.float32))
 
-        time_feats = [_time_features(i) for i in range(history_days)]
+        if weekday_source == "calendar":
+            weekdays = pd.to_datetime(history_group["dt"]).dt.dayofweek.to_numpy()
+            time_feats = [_time_features(i, int(w)) for i, w in enumerate(weekdays)]
+        else:
+            time_feats = [_time_features(i) for i in range(history_days)]
         for feat in np.concatenate(time_feats, axis=1):
             channels.append(feat.astype(np.float32))
             masks.append(np.ones(history_days * 24, dtype=np.float32))
@@ -281,6 +296,13 @@ class FreshRetailNetSeries(Dataset):
         }
 
 
+def _weekday_source(cfg: dict[str, Any]) -> str:
+    source = str(cfg.get("weekday_source", "window_index"))
+    if source not in WEEKDAY_SOURCES:
+        raise ValueError(f"unknown weekday_source: {source!r}; expected one of {WEEKDAY_SOURCES}")
+    return source
+
+
 def infer_input_dim(cfg: dict[str, Any]) -> int:
     return 2 + len(cfg["daily_numeric_columns"]) + 4
 
@@ -306,4 +328,6 @@ def _cache_path(cfg: dict[str, Any], split: str, max_series: int | None) -> Path
     sample = "-".join(str(col) for col in cfg.get("sample_id_columns", ["sample"]))
     offset = int(cfg.get("series_start_offset", 0))
     offset_tag = "" if offset == 0 else f"_o{offset}"
-    return cache_dir / f"{split}_{target_mode}_{days}_{subgroup}_{sample}_{limit}{offset_tag}.pt"
+    # The legacy window-index weekday keeps the historical cache names.
+    weekday_tag = "_wcal" if _weekday_source(cfg) == "calendar" else ""
+    return cache_dir / f"{split}_{target_mode}_{days}_{subgroup}_{sample}_{limit}{offset_tag}{weekday_tag}.pt"
