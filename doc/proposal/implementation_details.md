@@ -12,7 +12,7 @@
 
 | # | 内容 | 影響 | 対応案 |
 |---|---|---|---|
-| 1 | **曜日 sin/cos が暦の曜日ではなく窓内の日番号 `i % 7`**（[data.py:93](../../src/decoupled_ts/data.py)、[data.py:213](../../src/decoupled_ts/data.py)） | train の窓は train split の 1〜28 日目、test の窓は 63〜90 日目。62 mod 7 = 6 なので同じ特徴値が 1 日ずれた曜日を指す。`holiday_flag`（週末とみられる）は train で窓内 2,3 日目、test で 3,4 日目 | `dt` から暦の曜日を計算する。2-Exp-58（[ari-show/decoupling#75](https://github.com/ari-show/decoupling/pull/75)）で比較済み。窓内 corrected MAE は 0.04828 → 0.04859（差 +0.00031 ± 0.00092、seed SD 以内）、未来日は 0.05482 → 0.05438（−0.00044 ± 0.00127、事前基準で支持されず）。主表は 2-Exp-40 のまま据え置き、新規実験では `weekday_source: "calendar"` を推奨 |
+| 1 | **【対応済み】2-Exp-40 の曜日 sin/cos は暦の曜日ではなく窓内の日番号 `i % 7`**（[data.py:96](../../src/decoupled_ts/data.py)、[data.py:224](../../src/decoupled_ts/data.py)） | train の窓は train split の 1〜28 日目、test の窓は 63〜90 日目。62 mod 7 = 6 なので同じ特徴値が 1 日ずれた曜日を指す。`holiday_flag`（週末とみられる）は train で窓内 2,3 日目、test で 3,4 日目 | 2-Exp-58（[ari-show/decoupling#75](https://github.com/ari-show/decoupling/pull/75)、merge 済み）で `dataset.weekday_source: "calendar"`（`dt` の曜日）を追加して比較した。窓内 corrected MAE は 0.04828 → 0.04859（差 +0.00031 ± 0.00092、seed SD 以内）、未来日は 0.05482 → 0.05438（−0.00044 ± 0.00127、事前基準で支持されず）で、精度への影響は無い。**方針: 今後の提案手法は暦の曜日を使う**（新規 config で `"weekday_source": "calendar"` を明示する。既定値は旧挙動の `window_index` のまま）。主表は 2-Exp-40 のまま据え置き、発表・論文では「2-Exp-40 の曜日特徴は窓内の日番号から作った。暦の曜日に直しても結果は seed のばらつき以内（2-Exp-58）」と注記する |
 | 2 | **test 系列は学習系列と同じ store×product**（test 1500 系列すべてが学習 0〜5999 系列に含まれる。validation 6000〜7499 とは重複なし） | 期間は重ならない（学習: 1〜28 日目、test: 63〜90 日目）が、「未知の系列への汎化」ではなく「既知の系列の後の期間」の評価 | 論文で評価設定として明記する。系列ごと分けた評価が必要なら別途行う |
 | 3 | **主実験は窓内の再構成で、予測ではない** | 入力 ch0 は残差 $r$ そのもので、損失も同じ $r$ にかかる。2 日先の売上 `target` は計算されるが残差パイプラインでは未使用 | 「予測精度」ではなく「残差の分解・再構成」として書く。未来への外挿は 2-Exp-30/39 の未来日設定を根拠にする |
 | 4 | 中心化は mask なしで全セルの平均を引く | 経験的 ANOVA（mask 付き平均）と定義が非対称。欠品が多い系列では、中心化した成分の観測セル上の平均が厳密には 0 にならない | 論文では「全セルで平均 0」と定義どおりに書く |
@@ -23,7 +23,7 @@
 ### 1.1 使用カラム
 
 1 系列 = (`store_id`, `product_id`)。入力は 13 チャネル × 672 時間（28 日 × 24 時間）で、
-`infer_input_dim = 2 + 7 + 4 = 13`（[data.py:284](../../src/decoupled_ts/data.py)）。
+`infer_input_dim = 2 + 7 + 4 = 13`（[data.py:306](../../src/decoupled_ts/data.py)）。
 
 | ch | 内容 | 粒度 | 値域（train キャッシュ） |
 |---|---|---|---|
@@ -37,25 +37,25 @@
 | 7 | `avg_humidity` | 同上 | 28.9〜89.8 |
 | 8 | `avg_wind_level` | 同上 | 1.03〜3.57 |
 | 9, 10 | 時刻 sin/cos（周期 24） | 時間 | ±1 |
-| 11, 12 | 曜日 sin/cos（周期 7、**窓内の日番号**） | 日 | ±1 |
+| 11, 12 | 曜日 sin/cos（周期 7）。2-Exp-40 は**窓内の日番号**、今後は暦の曜日（`weekday_source: "calendar"`、§0 #1） | 日 | ±1 |
 
 静的 ID（`city_id`, `store_id`, `management_group_id`, カテゴリ 3 階層, `product_id`）は
 `static_ids` として読み込むが、**モデルには入力しない**。`city_id` は評価用 subgroup にのみ使う。
 
 ### 1.2 元データから共変量を作る処理
 
-- [data.py:139](../../src/decoupled_ts/data.py) `frame_to_examples`。
+- [data.py:149](../../src/decoupled_ts/data.py) `frame_to_examples`。
 - train（self-target）: 系列ごとに日付順に並べ、先頭 30 日を取って、最初の 28 日を履歴、残り 2 日を `target` にする。
 - test（eval-target）: train split の最後の 28 日を履歴にし、eval split の先頭 2 日を `target` にする。
 - 日次共変量は `np.repeat(..., 24)` で時間方向に複製する。
-- 同じ日の行が重複した場合（[data.py:116](../../src/decoupled_ts/data.py)）: 売上は合計、欠品は「1 系列でも観測できればその時間は観測」、共変量は平均。
+- 同じ日の行が重複した場合（[data.py:126](../../src/decoupled_ts/data.py)）: 売上は合計、欠品は「1 系列でも観測できればその時間は観測」、共変量は平均。
 - 分割（`validation_source: train_holdout`）: train = train split の 0〜5999 系列、valid = 6000〜7499 系列（同じ期間）、test = eval split に存在する先頭 1500 系列。
 
 ### 1.3 欠損値・欠品データの処理
 
 - NaN の処理はコードに無い。キャッシュで数えた NaN は train・test とも 0 件。
 - 必要な日数に満たない系列、eval 側に target が無い系列は捨てる。
-- 欠品: `observed = (stock_status != 1)`（[data.py:103](../../src/decoupled_ts/data.py)）。これを mask の ch0 にする。観測率は train 70.9%、test 76.4%。
+- 欠品: `observed = (stock_status != 1)`（[data.py:113](../../src/decoupled_ts/data.py)）。これを mask の ch0 にする。観測率は train 70.9%、test 76.4%。
 - 欠品時間の売上は補完せず、生の値を残す。代わりに、エンコーダの統計量・基準成分・損失・ANOVA のすべてで mask により重み 0 にする。
 - ch1 以降の mask は常に 1（共変量は欠品の影響を受けない）。
 
@@ -85,7 +85,7 @@
 |---|---|
 | One-hot | 使っていない |
 | `nn.Embedding` | 使っていない（ID はすべて未使用） |
-| sin/cos | 時刻（周期 24）と曜日（周期 7、窓内の日番号。§0 #1） |
+| sin/cos | 時刻（周期 24）と曜日（周期 7）。曜日は 2-Exp-40 では窓内の日番号、今後は暦の曜日（§0 #1） |
 | 正規化・標準化 | コードでは行っていない。売上はデータセット側ですでにスケーリング済みとみられる。気温・湿度などは生の値。`log1p` は選択肢としてあるが主実験では不使用 |
 | 連結 | 全チャネルを `[B,13,672]` に積み、`flatten_to_grid` で `[B,28,24,13]` に並べ替える。各エンコーダは mask 付き平均と標準偏差を連結した 26 次元を入力にする。デコーダ側では潜在を連結せず、成分ごとの head 出力を加算する |
 
