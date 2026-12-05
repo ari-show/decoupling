@@ -7,7 +7,7 @@
     "export": "slidev export slides.md --output ../M2中間発表_draft.pdf"
   },
   "devDependencies": {
-    "@slidev/cli": "^0.50.0",
+    "@slidev/cli": "^53.2.1",
     "@slidev/theme-default": "^0.25.0"
   }
 }
