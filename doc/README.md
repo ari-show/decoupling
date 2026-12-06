@@ -57,5 +57,6 @@
 | 2-Exp-54 | [2-Exp-54_centering_effect_long_budget.md](2-Exp-54_centering_effect_long_budget.md) | 中心化の効果量と頭打ち位置を epochs 480 / patience 48 で確定（centered と no_center の 2 variant） |
 | 2-Exp-55 | [2-Exp-55_axis_usability_and_centering.md](2-Exp-55_axis_usability_and_centering.md) | 軸構造の利用可能性（oracle 上限と汎化）と、中心化が成分の大きさを情報にすること。打ち消し比は 60〜960 epoch で不変（精度優位は 480 で符号反転）、epoch 軸に獲得は観測されず |
 | 2-Exp-56 | [2-Exp-56_centering_convergence_point.md](2-Exp-56_centering_convergence_point.md) | 中心化の収束点での優劣（epochs 960 / patience 96）と打ち消し比の学習曲線（事前登録） |
+| 2-Exp-57 | [2-Exp-57_interaction_cofiring_campaigns.md](2-Exp-57_interaction_cofiring_campaigns.md) | 交互作用成分の同時発火（同一商品・多店舗・同日）とキャンペーン列の対応。未使用系列・期間で再現し、上位は全店 1 日半額施策。記録列での説明は 1.5 割 |
 | 2-Exp-58 | [2-Exp-58_calendar_weekday_feature.md](2-Exp-58_calendar_weekday_feature.md) | 曜日特徴を窓内日番号から暦の曜日に修正したときの主結果・未来日結果への影響 |
 | 2-Exp-59 | [2-Exp-59_time_encoding_ablation.md](2-Exp-59_time_encoding_ablation.md) | 時刻表現（なし / 整数 / sin・cos）× 日エンコーダ（MLP / GRU）の分離。表現は全条件で効かず、構造は窓内で MLP、未来日で GRU が良い |
