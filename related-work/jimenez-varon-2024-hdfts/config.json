@@ -1,0 +1,117 @@
+{
+  "seed": 17,
+  "dataset": {
+    "name": "freshretailnet",
+    "hf_name": "Dingdong-Inc/FreshRetailNet-50K",
+    "data_dir": "data/freshretailnet",
+    "train_split": "train",
+    "eval_split": "eval",
+    "sample_id_columns": [
+      "store_id",
+      "product_id"
+    ],
+    "static_id_columns": [
+      "city_id",
+      "store_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "product_id"
+    ],
+    "daily_numeric_columns": [
+      "discount",
+      "holiday_flag",
+      "activity_flag",
+      "precpt",
+      "avg_temperature",
+      "avg_humidity",
+      "avg_wind_level"
+    ],
+    "hourly_sales_column": "hours_sale",
+    "hourly_stock_column": "hours_stock_status",
+    "stockout_value": 1,
+    "history_days": 28,
+    "forecast_days": 2,
+    "recent_days": 7,
+    "window_size": 24,
+    "cache_dir": "data/freshretailnet/cache",
+    "use_cache": true,
+    "max_train_series": 6000,
+    "max_eval_series": 1500,
+    "subset_filter": {
+      "enabled": false,
+      "batch_size": 512,
+      "structure_validation_fraction": 0.35,
+      "min_effect_count": 4
+    },
+    "validation_source": "train_holdout",
+    "max_valid_series": 1500
+  },
+  "residual": {
+    "baseline_method": "series_mean",
+    "target": "baseline_residual",
+    "future_mask_days": 7,
+    "future_mask_channels": [
+      0,
+      1
+    ]
+  },
+  "source_config": "configs/2-Exp-52_unified_future_horizon_freshretailnet.json",
+  "variants": [
+    {
+      "name": "anova_only_mean",
+      "anova": "mean",
+      "score_model": "zero",
+      "k_fixed": 1,
+      "note": "FM-ANOVA deterministic part only; equals the repo's empirical_anova_main_effects"
+    },
+    {
+      "name": "anova_only_median",
+      "anova": "median",
+      "score_model": "zero",
+      "k_fixed": 1,
+      "note": "FMP-ANOVA deterministic part only"
+    },
+    {
+      "name": "fm_anova_fpca_ar",
+      "anova": "mean",
+      "score_model": "ar",
+      "note": "paper FM-ANOVA + FPCA(EVR) + AR scores"
+    },
+    {
+      "name": "fmp_anova_fpca_ar",
+      "anova": "median",
+      "score_model": "ar",
+      "note": "paper FMP-ANOVA + FPCA(EVR) + AR scores (the paper's headline method)"
+    },
+    {
+      "name": "fm_anova_fpca_ar_k1",
+      "anova": "mean",
+      "score_model": "ar",
+      "k_fixed": 1
+    },
+    {
+      "name": "fm_anova_fpca_ar_k3",
+      "anova": "mean",
+      "score_model": "ar",
+      "k_fixed": 3
+    },
+    {
+      "name": "fm_anova_fpca_ar_k6",
+      "anova": "mean",
+      "score_model": "ar",
+      "k_fixed": 6,
+      "note": "K=6 as in the paper's Appendix A.1"
+    }
+  ],
+  "fpca": {
+    "tau": 0.001,
+    "kmax": 10,
+    "max_p": 2
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 0
+  }
+}
