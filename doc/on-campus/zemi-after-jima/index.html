@@ -1,0 +1,448 @@
+<title>JIMA 後の研究の現在地</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 1 本の縦の時系列（発表 → 指摘 → 方針 → 実験 → 現在地）。各段の見出しに段番号と日付を置き、図を主役にする */
+:root {
+  --bg: #ffffff;
+  --ink: #1d1c24;
+  --ink-2: #55536a;
+  --ink-3: #8a889c;
+  --rule: #e6e5ee;
+  --tint: #f6f5fb;
+  --accent: #6250d6;      /* JIMA スライドの「提案（中心化あり）」 */
+  --accent-soft: #eceafb;
+  --orange: #eb6834;      /* 中心化なし／日成分 */
+  --orange-soft: #fdf0ea;
+  --green: #008300;       /* 交互作用 */
+  --red: #b42a2a;
+  --red-soft: #fbeeee;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-1: 0.8125rem; --s0: 1rem; --s1: 1.1875rem; --s2: 1.5rem; --s3: 2rem; --s4: 2.75rem;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.8;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+.prose { max-width: 40em; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.35; margin: 0; }
+p { margin: 0; }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+b, strong { font-weight: 700; }
+
+/* hero */
+header.hero { padding-block: 64px 32px; border-bottom: 1px solid var(--rule); display: grid; gap: 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-1); letter-spacing: .08em; color: var(--ink-3); }
+header.hero h1 { font-size: clamp(1.9rem, 5vw, var(--s4)); font-weight: 700; letter-spacing: .01em; }
+header.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: var(--s1); color: var(--ink-2); max-width: 36em; }
+
+/* stepper */
+nav.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+nav.steps a { display: grid; gap: 2px; padding: 10px 12px; border-top: 3px solid var(--rule); color: var(--ink-2); text-decoration: none; font-size: var(--s-1); line-height: 1.45; }
+nav.steps a:hover, nav.steps a:focus-visible { border-top-color: var(--accent); color: var(--ink); outline: none; }
+nav.steps a .n { font-family: var(--f-mono); color: var(--ink-3); }
+nav.steps a .t { font-weight: 700; color: var(--ink); font-size: .9rem; }
+nav.steps a.now { border-top-color: var(--accent); }
+@media (max-width: 640px) { nav.steps { grid-template-columns: 1fr 1fr; } }
+
+/* sections */
+section.stage { padding-block: 56px 8px; display: grid; gap: 22px; }
+.stage-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; }
+.stage-no { font-family: var(--f-mono); font-size: var(--s3); color: var(--accent); line-height: 1; }
+.stage-head h2 { font-size: var(--s3); font-weight: 700; }
+.stage-head .when { grid-column: 2; font-family: var(--f-mono); font-size: var(--s-1); color: var(--ink-3); letter-spacing: .04em; }
+h3 { font-size: var(--s1); font-weight: 700; margin-top: 12px; }
+.ref { font-family: var(--f-mono); font-size: var(--s-1); color: var(--ink-3); font-weight: 400; margin-left: .5em; white-space: nowrap; }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 10px; }
+figure img { width: 100%; height: auto; display: block; }
+figure.boxed { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }
+figcaption { font-size: var(--s-1); color: var(--ink-2); line-height: 1.65; }
+figcaption .src { font-family: var(--f-mono); color: var(--ink-3); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* key numbers */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.facts > div { background: var(--bg); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.facts .k { font-size: var(--s-1); color: var(--ink-2); }
+.facts .v { font-family: var(--f-mono); font-size: var(--s2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.facts .v.p { color: var(--accent); }
+.facts .note { font-size: .75rem; color: var(--ink-3); }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+
+/* callouts */
+.quote { border-left: 4px solid var(--orange); background: var(--orange-soft); padding: 18px 22px; border-radius: 0 6px 6px 0; display: grid; gap: 8px; }
+.quote .who { font-size: var(--s-1); color: var(--ink-2); }
+.quote blockquote { margin: 0; font-family: var(--f-display); font-size: var(--s1); font-weight: 700; line-height: 1.6; }
+.answer { border: 1.5px solid var(--accent); border-radius: 6px; padding: 18px 22px; display: grid; gap: 8px; }
+.answer .lab { font-family: var(--f-mono); font-size: var(--s-1); color: var(--accent); letter-spacing: .06em; }
+.answer p.big { font-family: var(--f-display); font-size: var(--s1); font-weight: 700; line-height: 1.6; }
+.caveat { font-size: var(--s-1); color: var(--ink-2); background: var(--tint); border-radius: 6px; padding: 10px 14px; }
+.caveat b { color: var(--ink); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 560px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 700; background: var(--tint); font-size: var(--s-1); color: var(--ink-2); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tr.hl td { background: var(--accent-soft); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; line-height: 1.6; white-space: nowrap; }
+.tag.ok { background: #e7f3e7; color: #1f6b1f; }
+.tag.ng { background: var(--red-soft); color: var(--red); }
+.tag.mid { background: #fbf3df; color: #8a5a00; }
+
+/* before/after */
+.shift { display: grid; gap: 10px; }
+.shift .row { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); gap: 10px; align-items: stretch; }
+.shift .old, .shift .new { padding: 12px 14px; border-radius: 6px; font-size: .92rem; line-height: 1.6; }
+.shift .old { background: var(--tint); color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.shift .new { background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+.shift .arr { display: grid; place-items: center; color: var(--accent); font-family: var(--f-mono); }
+.shift .hdr { font-size: var(--s-1); color: var(--ink-3); font-family: var(--f-mono); padding: 0 2px; }
+@media (max-width: 560px) { .shift .row { grid-template-columns: 1fr; } .shift .arr { transform: rotate(90deg); height: 20px; } }
+
+/* experiment blocks */
+.exp { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 16px; }
+.exp-h { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.exp-h .id { font-family: var(--f-mono); font-size: var(--s-1); color: var(--bg); background: var(--accent); padding: 2px 8px; border-radius: 4px; }
+.exp-h h3 { margin: 0; font-size: var(--s2); }
+.qa { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 6px 12px; font-size: .95rem; }
+.qa dt { font-size: var(--s-1); color: var(--ink-3); font-family: var(--f-mono); padding-top: 3px; }
+.qa dd { margin: 0; min-width: 0; }
+
+/* equation chips (section 2) */
+.eqn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 6px; padding-block: 12px; }
+.eqn .term { display: grid; justify-items: center; gap: 2px; padding: 10px 12px; border: 2px solid var(--rule); border-radius: 6px; font-weight: 700; min-width: 3.4em; line-height: 1.2; }
+.eqn .term i { font-family: var(--f-mono); font-style: italic; }
+.eqn .term small { font-size: .7rem; font-weight: 500; color: var(--ink-2); }
+.eqn .op { font-family: var(--f-mono); color: var(--ink-3); font-size: 1.1rem; }
+.eqn .y { background: var(--tint); }
+.eqn .b { background: #f1f1f1; border-color: #9a9a9a; }
+.eqn .g { border-color: #6b6b6b; border-style: dashed; color: #6b6b6b; }
+.eqn .a { border-color: var(--orange); }
+.eqn .c { border-color: var(--accent); }
+.eqn .u { border-color: var(--green); }
+
+ul.tight { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+/* mermaid */
+.diagram { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; overflow-x: auto; background: var(--bg); }
+pre.mermaid { margin: 0; background: transparent; text-align: center; font-family: var(--f-body); }
+
+/* next steps */
+.next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.next > div { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.next .when { font-family: var(--f-mono); font-size: var(--s-1); color: var(--accent); }
+.next h4 { margin: 0; font-family: var(--f-display); font-size: 1.02rem; }
+.next p { font-size: .88rem; color: var(--ink-2); line-height: 1.65; }
+@media (max-width: 720px) { .next { grid-template-columns: 1fr; } }
+ol.ask { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+ol.ask li::marker { font-family: var(--f-mono); color: var(--accent); }
+
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: var(--s-1); color: var(--ink-3); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">ゼミ進捗報告 · 2026-11-10</div>
+  <h1>JIMA で発表した主張は、<br><em>どこまで残ったか</em></h1>
+  <p class="lede">10/25 の JIMA 秋季大会で残差の 4 成分分解を発表した。当日の質疑で「全期間成分には何が染み出しているのか、基準値に持っていかれていないか」を問われ、それに答えるための実験を 3 本行った。その結果、主張の土台が 2 か所動いた。</p>
+  <nav class="steps" aria-label="この資料の流れ">
+    <a href="#s1"><span class="n">1</span><span class="t">発表した</span><span>10/25 JIMA</span></a>
+    <a href="#s2"><span class="n">2</span><span class="t">指摘された</span><span>当日の質疑</span></a>
+    <a href="#s3"><span class="n">3</span><span class="t">方針を決めた</span><span>2 つの問い</span></a>
+    <a href="#s4"><span class="n">4</span><span class="t">実験した</span><span>3 つの検証</span></a>
+    <a href="#s5" class="now"><span class="n">5</span><span class="t">今の立ち位置</span><span>と今後</span></a>
+  </nav>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="stage" id="s1">
+  <div class="stage-head">
+    <span class="stage-no">1</span><h2>このような発表をした</h2>
+    <span class="when">2026-10-25 · JIMA 2026 秋季大会（姫路）· 中心化制約付き残差成分分解を用いた小売需要の時間別予測補正</span>
+  </div>
+
+  <p class="prose">店舗×商品ごとの 28 日×24 時間帯の売上から基準値（系列平均）を引き、残った残差を、共有される範囲の違う 4 つの成分に分けて推定した。</p>
+
+  <figure class="boxed">
+    <img src="fig/jima_p5_shared_ranges.svg" alt="28日×24時間帯の残差ヒートマップと、全期間・日・時間帯・日×時間帯の4つの共有範囲">
+    <figcaption>問題設定：残差には共有範囲の異なる変動が混ざっている（全期間／日／時間帯／日×時間帯）。<span class="src">JIMA スライドの図</span></figcaption>
+  </figure>
+
+  <div class="grid-2">
+    <figure class="boxed">
+      <img src="fig/jima_modelfigure_stage5.svg" alt="提案モデルの全体像。4つのEncoderで集約方向を変えて潜在表現を作り、成分ごとのDecoderで出力し、中心化して足し合わせる">
+      <figcaption>モデル：集約方向の違う Encoder → 成分ごとの Decoder → 中心化 → 足し合わせ。</figcaption>
+    </figure>
+    <figure class="boxed">
+      <img src="fig/jima_centerconstraint_stage3.svg" alt="日成分は日方向の和が0、時間帯成分は時間帯方向の和が0、交互作用は両方向の和が0になるよう中心化する">
+      <figcaption>中心化制約：和で表すだけでは内訳が一意に決まらないので、各成分の担当範囲を固定する。</figcaption>
+    </figure>
+  </div>
+
+  <figure class="boxed">
+    <img src="fig/jima_resultbars_stage2.svg" alt="実データの残差再構成MAE。基準値のみ0.06966、中心化なし0.05422、提案0.04828">
+    <figcaption>主結果（FreshRetailNet-50K、5 seed）：基準値比 −31%、中心化なし比 −11%。<span class="src">2-Exp-40、最大 60 epoch / patience 8</span></figcaption>
+  </figure>
+
+  <div class="facts">
+    <div><span class="k">主張 1</span><span class="v p">−11%</span><span class="note">中心化で精度も上がる（60 epoch 時点）</span></div>
+    <div><span class="k">主張 2</span><span class="v p">≥ 0.97</span><span class="note">合成データで 4 成分すべてを回復（中心化なしは 0.30〜0.97。12 epoch・1 seed）</span></div>
+    <div><span class="k">主張 3</span><span class="v p">量 / 形</span><span class="note">日成分は 1 日の量、交互作用は時間帯の配分（形）を表す</span></div>
+  </div>
+
+  <p class="caveat"><b>発表時点ですでに付録に置いていた留保。</b>240 epoch まで学習を延ばすと中心化の差は −0.0059 → −0.0015 に縮み、しかも未収束だった。「−11% は学習条件付きの値」と口頭でも添えていた。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="stage" id="s2">
+  <div class="stage-head">
+    <span class="stage-no">2</span><h2>指摘されたこと</h2>
+    <span class="when">2026-10-25 · 質疑（答えきれなかった論点）</span>
+  </div>
+
+  <div class="quote">
+    <span class="who">質疑より（趣旨）</span>
+    <blockquote>全期間成分（global）には、何が染み出しているのか？系列の水準は、基準値に持っていかれていないか？</blockquote>
+  </div>
+
+  <div class="grid-2">
+    <figure class="boxed">
+      <div class="eqn" role="img" aria-label="売上 y は、基準値 b と、全期間 g、日 a、時間帯 c、交互作用 u の和。系列平均を基準値にすると、残差の系列平均は 0 になる">
+        <span class="term y">売上 <i>y</i></span><span class="op">=</span>
+        <span class="term b">基準値 <i>b</i><small>系列平均</small></span><span class="op">+</span>
+        <span class="term g"><i>g</i><small>全期間</small></span><span class="op">+</span>
+        <span class="term a"><i>a</i><small>日</small></span><span class="op">+</span>
+        <span class="term c"><i>c</i><small>時間帯</small></span><span class="op">+</span>
+        <span class="term u"><i>u</i><small>交互作用</small></span>
+      </div>
+      <figcaption>基準値に系列平均を使うと、残差 <span class="num">r = y − b</span> の系列平均は定義上 0。系列の水準は基準値がすべて持っていくので、<span class="num">g</span> には水準を入れる余地がない。</figcaption>
+    </figure>
+    <div class="prose" style="display:grid;gap:12px;align-content:start">
+      <p>この問いは研究の前提を突いている。水準を基準値が持っていくなら、全期間成分を置く意味は何か。</p>
+      <ul class="tight">
+        <li>学習した <span class="num">g</span> は 0 ではなく、ほぼ全系列共通の −0.016 だった。これが何なのかを、発表では「直す場所は基準値」としか言えていなかった。</li>
+        <li>基準値を変えたら <span class="num">g</span> に入るものは変わるのか。基準値が時間帯の構造まで吸収すれば、残りの成分にも何も残らないのではないか。</li>
+        <li>基準値の比較は、3 seed・12 epoch の旧条件でしかやっていなかった。</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="caveat"><b>もう 1 つ、自分で残していた課題。</b>中心化の差が学習量で縮むなら、中心化の価値は精度なのか、それ以外なのか。付録の留保のままでは答えになっていなかった。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="stage" id="s3">
+  <div class="stage-head">
+    <span class="stage-no">3</span><h2>このような方針で進めることにした</h2>
+    <span class="when">2 つの問いを、主結果と同じ条件で測り直す</span>
+  </div>
+
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  Q1["質疑：全期間成分に何が<br/>染み出しているのか"] --> A["問い A<br/>基準値ごとに、残差と全期間成分に<br/>何が残るか"]
+  Q2["自分の課題：中心化の差が<br/>学習量で縮む"] --> B["問い B<br/>収束させても中心化は精度で勝つか"]
+  A --> E53["検証 1<br/>基準値 4 種で、残差に時間帯・日の<br/>構造がどれだけ残るかを診断"]
+  B --> E54["検証 2<br/>学習を 480 epoch まで延ばし<br/>中心化の有無で精度の差が残るか"]
+  E53 -->|"残った 2 つの謎"| E55["検証 3（事後解析）<br/>残った構造は補正に使えるか<br/>中心化は成分の大きさに何をしているか"]
+  E54 -->|"精度の差が反転"| E55
+</pre>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:28%">方針</th><th>具体的に</th></tr></thead>
+    <tbody>
+      <tr><td>条件を主結果に揃える</td><td>6000 / 1500 系列、5 seed、学習予算 240 / patience 24（JIMA 付録の長時間学習と同一条件）。旧条件の数値は使わない</td></tr>
+      <tr><td>判定をモデルに依存させない</td><td>「モデルが当てられなかった」と「残差に構造がなかった」を分けるため、学習を使わない残差の診断を主判定に置く</td></tr>
+      <tr><td>予測を先に登録する</td><td>実験前に予測と成功条件を doc に書き、結果を見てから解釈を選ばない（検証 3 は事後解析と明示）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="stage" id="s4">
+  <div class="stage-head">
+    <span class="stage-no">4</span><h2>いくつか実験した</h2>
+    <span class="when">2026-11-09 · 3 つの検証</span>
+  </div>
+
+  <!-- 53 -->
+  <div class="exp">
+    <div class="exp-h"><span class="id">検証 1 · 基準値の診断</span><h3>基準値によって、残差に残るものが変わる</h3></div>
+    <p class="prose">基準値を 4 種に振り、残差に残る時間帯構造の量と、実際の補正効果を測った。日 <span class="num">d</span>・時間帯 <span class="num">h</span> のセルの基準値は次のように作る（いずれも 28 日窓の中の、欠品でないセルだけで平均する）。</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:24%">基準値</th><th>作り方</th><th style="width:24%">吸収するもの</th></tr></thead>
+      <tbody>
+        <tr><td>系列平均</td><td>その系列の 28 日×24 時間帯全体の平均（全セル同じ値）</td><td>系列の水準</td></tr>
+        <tr><td>直近 7 日の同時間帯平均</td><td>前日までの 7 日間の、同じ時間帯 <span class="num">h</span> の売上の平均</td><td>水準 + 時間帯の形</td></tr>
+        <tr><td>直近 1 日の同時間帯平均</td><td>前日の同じ時間帯 <span class="num">h</span> の売上そのもの。1 日分しか使わないので、基準値自体が揺れやすい</td><td>水準 + 時間帯の形（不安定）</td></tr>
+        <tr><td>曜日×時間帯の平均</td><td>窓の中で 7 日周期の位置が同じ 4 日の、同じ時間帯 <span class="num">h</span> の売上の平均。その日自身も含む</td><td>水準 + 時間帯の形 + 7 日周期</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caveat"><b>注。</b>「曜日」は暦の曜日ではなく、窓の初日から数えた日番号を 7 で割った位置。曜日×時間帯の平均を引くと、残差の時間帯プロファイルは定義上ちょうど 0 になる。直近 1 日・7 日は、窓の初日に前日がないので、窓全体の時間帯平均で代用する。</p>
+    <figure>
+      <img src="fig/F5_baseline_diagnosis.png" alt="(a) 残差の時間帯振幅：系列平均46.3倍、直近7日3.4倍、直近1日7.7倍、曜日×時間帯0倍。(b) 評価外セルでのoracle と実際の改善率：系列平均 +30.4 と +32.8、直近7日 −3.1 と +7.5、直近1日 −9.3 と +1.9、曜日×時間帯 −5.6 と −0.7">
+      <figcaption>(a) 学習なしで測れる時間帯の振幅（帰無分布の何倍か）。(b) 評価に使っていないセルで確かめた oracle と、実際の改善率。<span class="src">振幅・改善率は 2-Exp-53、oracle は 2-Exp-55 結果 1</span></figcaption>
+    </figure>
+    <dl class="qa">
+      <dt>分かった</dt><dd><b>使える軸構造が残るのは系列平均だけ</b>。他の 3 種は、評価外のセルでどの軸もマイナスになる。曜日×時間帯の平均では、補正するとかえって悪くなる（−0.7%）。</dd>
+      <dt>崩れた</dt><dd>permutation 検定の p 値は 4 条件中 3 条件で同じ下限値になり、実データでは見分けられなかった。振幅倍率も雑音まで数える（直近 1 日が 7.7× なのに改善は +1.9%）。</dd>
+    </dl>
+
+    <h3>全期間成分に残るもの<span class="ref">中心化あり</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>基準値</th><th style="text-align:right">g が説明する残差分散</th><th style="text-align:right">4 成分の合計</th><th style="text-align:right">g の相対 bias</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>系列平均</td><td class="n">0.0068</td><td class="n">0.428</td><td class="n">−0.27</td></tr>
+        <tr><td>直近 7 日の同時間帯平均</td><td class="n">0.0012</td><td class="n">0.114</td><td class="n">−0.12</td></tr>
+        <tr><td>直近 1 日の同時間帯平均</td><td class="n">0.0007</td><td class="n">0.042</td><td class="n">−0.04</td></tr>
+        <tr><td>曜日×時間帯の平均</td><td class="n">0.0001</td><td class="n">0.000</td><td class="n">+0.01</td></tr>
+      </tbody>
+    </table></div>
+    <dl class="qa">
+      <dt>入っている</dt><dd><b>水準ではなく、基準値（平均）と MAE の最適点（中央値）のずれ</b>。観測セルごとの残差 <span class="num">r = y − b</span> をヒストグラムにすると（横軸 = 残差の値、縦軸 = セル数）、正の側（売上が基準値を大きく上回るセル）に裾が長い。平均 0 に対し中央値 −0.027、99 パーセンタイル +0.43。MAE は中央値で最小になるので、系列を少し下げると MAE が下がる。全体の bias の大半が g に集まるのはこのため。</dd>
+      <dt>基準値</dt><dd>水準はどの基準値でも基準値側に持っていかれ、g の分散寄与は 0.007 以下。中心化ありでは、時間帯を吸収する基準値ほど g の bias も 0 に近づく。中心化なしでは逆に +0.22 → +0.31 と増える。</dd>
+      <dt>学習量</dt><dd>epoch を増やすと、全系列共通の定数から系列ごとのシフトに広がる（系列間 sd 0.0038 → 0.0116、系列ごとの残差中央値との相関 0.35 → 0.47、60 → 480 epoch）。需要の形は持たない。</dd>
+    </dl>
+    <p class="caveat"><b>出典。</b>表は 2-Exp-53 の成分解析（240 / 24）、学習量の変化は 2-Exp-48 / 54 の成分指標。</p>
+  </div>
+
+  <!-- 54 -->
+  <div class="exp">
+    <div class="exp-h"><span class="id">検証 2 · 学習予算</span><h3>学習を 480 epoch まで延ばすと、中心化の優位は逆転した</h3></div>
+    <figure>
+      <img src="fig/F1_budget_mae.png" alt="学習予算ごとの補正後MAE。中心化あり 0.0483→0.0470→0.0468→0.0460、中心化なし 0.0542→0.0483→0.0444。480で中心化なしが下回る">
+      <figcaption>中心化なしは 0.05422 → 0.04437 と大きく改善し、480 で中心化ありを下回る。<span class="src">2-Exp-40 / 46 / 48 / 54、5 seed 平均</span></figcaption>
+    </figure>
+    <div class="tbl"><table>
+      <thead><tr><th>学習予算</th><th style="text-align:right">中心化あり − なし</th><th>勝敗（中心化あり）</th><th>収束</th></tr></thead>
+      <tbody>
+        <tr><td>60 / 8（JIMA の主表）</td><td class="n">−0.00594</td><td>5 勝 0 敗</td><td>未収束（当時は収束と誤認）</td></tr>
+        <tr><td>240 / 24（JIMA 付録）</td><td class="n">−0.00153</td><td>5 勝 0 敗</td><td>中心化あり 4/5 が上限到達</td></tr>
+        <tr class="hl"><td>480 / 48</td><td class="n">+0.00159</td><td>0 勝 5 敗（t = +3.68）</td><td>中心化あり 4/5 が上限到達、傾きは全 seed で下降中</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caveat"><b>読み方の限定。</b>480 でも中心化ありは収束していないので、これは「480 の予算内での向き」。ただし seed 47 だけは中心化ありが収束していて、それでも負けている。</p>
+  </div>
+
+  <!-- 55 -->
+  <div class="exp">
+    <div class="exp-h"><span class="id">検証 3 · 中心化の機能（事後解析）</span><h3>精度で差がつかないなら、中心化は何をしているのか</h3></div>
+    <dl class="qa">
+      <dt>背景</dt><dd>検証 2 で、中心化の精度上の優位は学習を延ばすと消えた。それでも中心化に価値があると言うなら、精度以外の、測れる違いを示す必要がある。</dd>
+      <dt>問題</dt><dd>予測は 4 成分の和 <span class="num">r̂ = g + a + c + u</span> なので、和さえ合えば内訳は何でもよい。中心化しないと、大きな成分どうしを打ち消し合わせて小さな和を作れてしまう。すると「時間帯成分が大きい＝時間帯の構造が大きい」とは読めなくなる。</dd>
+      <dt>やったこと</dt><dd>その打ち消し合いの量を、<b>打ち消し比 ＝ Σ|成分| ÷ |Σ成分|</b> として測った（観測セル上で Σ|成分| と |Σ成分| をそれぞれ平均し、その比を取る）。基準値 4 種と学習量 4 点で、中心化ありとなしを比べた。</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>例：残差 +0.04 の 1 セル（説明用の架空の数値）</th><th style="text-align:right">g</th><th style="text-align:right">a（日）</th><th style="text-align:right">c（時間帯）</th><th style="text-align:right">u（交互作用）</th><th style="text-align:right">和</th><th style="text-align:right">Σ|成分|</th><th style="text-align:right">打ち消し比</th></tr></thead>
+      <tbody>
+        <tr><td>打ち消し合う分解</td><td class="n">0.00</td><td class="n">+0.09</td><td class="n">−0.08</td><td class="n">+0.03</td><td class="n">0.04</td><td class="n">0.20</td><td class="n">5×</td></tr>
+        <tr class="hl"><td>打ち消し合わない分解</td><td class="n">0.00</td><td class="n">+0.01</td><td class="n">+0.03</td><td class="n">0.00</td><td class="n">0.04</td><td class="n">0.04</td><td class="n">1×</td></tr>
+      </tbody>
+    </table></div>
+    <p class="prose">どちらも予測は同じ 0.04 だが、上の行では「日の効果が +0.09 ある」とは言えない。下の行なら、成分の大きさをそのまま各軸の効果として読める。</p>
+    <figure>
+      <img src="fig/F4_cancellation_by_baseline.png" alt="基準値ごとの成分の大きさの合計。中心化なしは0.13〜0.15で一定、打ち消し比3.7〜1477倍。中心化ありは0.072から0.00055まで動き、打ち消し比1.0〜2.0倍">
+      <figcaption>中心化なしは、説明すべき構造があってもなくても成分の総量がほぼ一定（0.13〜0.15）で、打ち消し合って和を合わせている。中心化ありは総量が課題の量に応じて 130 倍動き、その順序は実際の改善率の順序と一致する。<span class="src">2-Exp-55 結果 2、240 / 24</span></figcaption>
+    </figure>
+    <figure>
+      <img src="fig/F2_accuracy_vs_cancellation.png" alt="左：中心化の精度差は −0.0059、−0.0015、+0.0016 と符号が変わる。右：打ち消し比は中心化ありで1.7〜1.8倍と不変、中心化なしは5.4から3.2倍">
+      <figcaption>同じ学習予算の系列で、精度の差は符号まで変わるが、中心化ありの打ち消し比は 1.7〜1.8× のまま動かない。<span class="src">2-Exp-55 結果 3、2-Exp-54</span></figcaption>
+    </figure>
+    <div class="answer">
+      <span class="lab">打ち消し比で言いたいこと</span>
+      <p class="big">中心化ありは、成分がほとんど打ち消し合わない（1.7〜1.8×）。だから成分の大きさを「その軸にどれだけ構造があるか」として読める。中心化なしは打ち消し合いが大きく（3.2〜1477×）、成分の大きさはデータについて何も語らない。</p>
+      <p style="font-size:.92rem;color:var(--ink-2)">精度の差は学習量で符号まで変わるが、この性質は 60〜480 epoch で変わらない。したがって中心化の価値は「当たること」ではなく「成分を読めること」に置く。</p>
+    </div>
+    <p class="caveat"><b>事前登録していない事後解析。</b>「示した」ではなく「見えている」の強さで扱う。また「成分が読める」ことが下流の判断に役立つかは、まだ測っていない。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="stage" id="s5">
+  <div class="stage-head">
+    <span class="stage-no">5</span><h2>今の立ち位置と今後</h2>
+    <span class="when">2026-11-10 時点</span>
+  </div>
+
+  <div class="answer">
+    <span class="lab">質疑への答え</span>
+    <p class="big">系列の水準は、基準値に持っていかれている。全期間成分に染み出しているのは、基準値（平均）と MAE の最適点（中央値）のずれだけで、全体の bias の大半がここに集まる。学習を延ばすと系列ごとのシフトになるが、需要の形は持たない。</p>
+    <p style="font-size:.92rem;color:var(--ink-2)">形を担うのは日・時間帯・交互作用の 3 成分で、それが使える形で残るのは基準値が系列平均のとき（評価外で時間帯 +30% / 日 +20%）。時間帯を吸収した基準値では残らない。したがって「基準値が時間帯構造を吸収していないこと」を、弱点ではなく<b>適用条件</b>として書く。bias を消すなら、直す場所は基準値の側（中央値を基準にするなど）。</p>
+  </div>
+
+  <h3>主張の書き換え</h3>
+  <div class="shift">
+    <div class="row"><span class="hdr">JIMA で言ったこと</span><span></span><span class="hdr">いま言えること</span></div>
+    <div class="row"><div class="old">中心化で精度も上がる（中心化なし比 −11%）</div><div class="arr">→</div><div class="new">学習を延ばすと精度の差は消える。中心化の価値は、成分の意味が保証されること</div></div>
+    <div class="row"><div class="old">主表は収束後の数値</div><div class="arr">→</div><div class="new">patience 8 の早期終了時点の数値（主表は据え置き）</div></div>
+    <div class="row"><div class="old">時間帯を吸収した基準値では効果が限定的（旧条件）</div><div class="arr">→</div><div class="new">系列平均でのみ有効。曜日×時間帯の平均では害になる → 適用条件</div></div>
+    <div class="row"><div class="old">学習前に基準値を診断できる</div><div class="arr">→</div><div class="new">学習前に測れるのは振幅（上限の目安）まで。p 値は実データで判別しない</div></div>
+  </div>
+
+  <h3>言えること／条件付きでしか言えないこと</h3>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:16%">状態</th><th>内容</th><th style="width:22%">出典</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">言える</span></td><td>中心化ありは、成分を差し替えても他の軸がほぼ動かない（漏れ比 1e-7、中心化なし 0.36〜0.57）</td><td>2-Exp-50（JIMA 付録）</td></tr>
+      <tr><td><span class="tag ok">言える</span></td><td>時間帯成分が最大、bias は全期間成分に集中、時間帯シェアが大きい系列ほど改善が大きい（学習量によらない）</td><td>2-Exp-44 / 48 / 54</td></tr>
+      <tr><td><span class="tag ok">言える</span></td><td>使える構造が残るのは系列平均基準のとき</td><td>2-Exp-53 / 55</td></tr>
+      <tr><td><span class="tag ok">言える</span></td><td>全期間成分に入るのは水準ではなく、平均と中央値のずれ（bias）。学習を延ばすと系列ごとのシフトになる</td><td>2-Exp-44 / 48 / 53 / 54</td></tr>
+      <tr><td><span class="tag mid">条件付き</span></td><td>中心化の打ち消し比が学習量で不変（60〜480 の範囲、事後解析）</td><td>2-Exp-55</td></tr>
+      <tr><td><span class="tag mid">条件付き</span></td><td>日と交互作用の大小、交互作用の rank-1 性（0.99 → 0.75 と学習量で動く）</td><td>2-Exp-48 / 54</td></tr>
+      <tr><td><span class="tag ng">言えない</span></td><td>中心化は収束後も精度で有利</td><td>2-Exp-54</td></tr>
+      <tr><td><span class="tag ng">まだ言えない</span></td><td>成分が読めることが、下流の判断を良くする</td><td>未実施</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>次に決めること</h3>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  R["960 epoch / patience 96<br/>2 variant × 5 seed（約 2 時間）"] --> Q{"中心化ありが全 seed で<br/>収束しても負けるか"}
+  Q -->|"負ける"| A["seed 47 は先行指標だった<br/>精度では中心化なしが上、で確定"]
+  Q -->|"逆転する"| B["中心化は遅いが追いつく<br/>seed 47 は悪い局所解として説明が必要"]
+</pre>
+  </div>
+
+  <div class="next">
+    <div><span class="when">次の実験</span><h4>960 epoch で収束点の優劣を決める</h4><p>seed 47 との比較を事前登録する。同時に途中 epoch の成分を保存し、打ち消し比の学習曲線を取る。</p></div>
+    <div><span class="when">〜 11/29</span><h4>APIEMS の主張を直す</h4><p>Abstract の「中心化なしより約 11% 低い」「latent を分けるだけでは不十分」は今の結果と合わない。学習量と一緒に書き、論拠を解釈へ移す。</p></div>
+    <div><span class="when">修論</span><h4>「読める」の価値を測る</h4><p>精度では測れないので、基準値の選択や適用可否の判断など、成分を使う下流タスクを立てる。</p></div>
+  </div>
+
+  <h3>相談したいこと</h3>
+  <ol class="ask">
+    <li>960 epoch の実験を回してよいか（約 2 時間）。</li>
+    <li>修論の論旨を「中心化 ＝ 成分の意味の保証」に置いてよいか。その価値をどの下流タスクで示すか。</li>
+    <li>APIEMS（11/29）の主張を、どこまで直すか。</li>
+  </ol>
+</section>
+
+<footer>
+  数値の出典は decoupling リポジトリの <span class="num">doc/2-Exp-NN_*.md</span>。問題設定・モデル・中心化・主結果・従来研究の図は JIMA 発表スライドから流用。データは FreshRetailNet-50K（6000 / 1500 系列、5 seed）。
+</footer>
+
+</div>
