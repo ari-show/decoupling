@@ -1,0 +1,24 @@
+{
+  "series": 0,
+  "pooled": {
+    "holiday_amount": 0.987,
+    "holiday_shape": 0.04,
+    "discount_amount": -0.067,
+    "discount_shape": 0.953
+  },
+  "series_level": {
+    "holiday_amount": 0.987,
+    "holiday_shape": 0.04,
+    "discount_amount": -0.067,
+    "discount_shape": 0.953
+  },
+  "empirical_pooled": {
+    "holiday_amount": 0.92,
+    "holiday_shape": 0.094,
+    "discount_amount": -0.019,
+    "discount_shape": 0.718
+  },
+  "coverage": 1.0,
+  "seed": null,
+  "variant": "schematic"
+}
