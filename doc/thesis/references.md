@@ -1,4 +1,4 @@
-# 修論用 参考文献リスト（分野別・103 件）
+# 修論用 参考文献リスト（分野別・109 件）
 
 作成日: 2026-11-09
 
@@ -9,7 +9,7 @@
 - BibTeX は [references.bib](references.bib) にある。キーは本リストの `key` 列と一致する。
 - **層**: `必須` = 本文で必ず引く / `補強` = related work・考察で引く / `背景` = 序論で束ねて引く。
 - **確認**: `✓` = 2026-11-09 に Web 検索で著者・会議・年（可能なら巻号頁）まで確認済み / `△` = 定番文献だが今回は未照合。**投稿前に DOI で要確認**。
-- 最低 30 本の要求に対し、`必須` だけで 39 件ある（必須 39 / 補強 43 / 背景 21）。
+- 最低 30 本の要求に対し、`必須` だけで 42 件ある（必須 42 / 補強 46 / 背景 21）。
 
 ## A. 元論文と、潜在表現の分離（static/dynamic, local/global）
 
@@ -159,12 +159,25 @@
 | 96 | friedman2001gbm | Friedman, J. H. "Greedy Function Approximation: A Gradient Boosting Machine." The Annals of Statistics 29(5):1189–1232, 2001. | 補強 | 残差を順に当てる発想の典拠 | △ |
 | 97 | he2016resnet | He, K., Zhang, X., Ren, S., Sun, J. "Deep Residual Learning for Image Recognition." CVPR 2016. | 背景 | 残差学習という語の一般的背景 | △ |
 
+## J. 残差予測・functional ANOVA 時系列（2026-12-08 追加）
+
+著者が別途 AI との対話で拾った文献を、2026-12-08 に Web 検索で照合して追加した。本文まで読んだのは #107（添付 PDF）だけで、他は書誌と概要に基づく。
+
+| # | key | 文献 | 層 | 本研究との関係 | 確認 |
+|---|---|---|---|---|---|
+| 104 | gurali2016twostage | Gür Ali, Ö., Pınar, E. "Multi-period-ahead Forecasting with Residual Extrapolation and Information Sharing: Utilizing a Multitude of Retail Series." International Journal of Forecasting 32(2):502–517, 2016. | 必須 | **小売で第 1 段予測の残差を系列間の情報共有で外挿する**二段階法。「残差を対象にする」こと自体の先行例 | ✓ |
+| 105 | jimenezvaron2024hdfts | Jiménez-Varón, C. F., Sun, Y., Shang, H. L. "Forecasting High-Dimensional Functional Time Series: Application to Sub-National Age-Specific Mortality." Journal of Computational and Graphical Statistics 33(4):1160–1174, 2024. | 必須 | functional ANOVA で決定論成分を除き、残差を FPCA + 時系列外挿。再現実験あり（`related-work/jimenez-varon-2024-hdfts`） | ✓ |
+| 106 | shang2026interpretable | Shang, H. L., Jiménez-Varón, C. F. "Interpretable Models for Forecasting High-Dimensional Functional Time Series." arXiv:2603.28344, 2026. | 補強 | #105 の後続。functional ANOVA + 残差の関数因子モデル（**arXiv のみ確認**） | ✓ |
+| 107 | mihara2026naive | Mihara, C. "Residual Learning Framework for Time Series Forecasting Based on Naive Baselines." 第 40 回人工知能学会全国大会, 4Yin-A-33, 2026. | 必須 | 周期平均の naive 予測と NN を残差結合し、naive に負けた分を損失に加える。**$b+\hat r$ の直近の先行例** | ✓ |
+| 108 | ahnnaou2026residualgraph | Ahnnaou, K., El Massari, H., Ait-Fathe, D., Gherabi, N. "A Residual-Based Hybrid Forecasting System for Large-Scale Retail Sales Prediction." Expert Systems 43, e70367, 2026. | 補強 | SARIMAX の残差から店舗間グラフを作る。小売の残差学習の近例（**DOI 未確認、本文未入手**） | △ |
+| 109 | bandara2025mstl | Bandara, K., Hyndman, R. J., Bergmeir, C. "MSTL: A Seasonal-Trend Decomposition Algorithm for Time Series with Multiple Seasonal Patterns." International Journal of Operational Research 52(1):79–98, 2025. | 補強 | 日内 × 週のような多重季節の分解。非学習の比較対象 | ✓ |
+
 ## 確認状況のまとめ
 
 | 状態 | 件数 | 対応 |
 |---|---|---|
-| ✓ 書誌確認済み | 27 | そのまま引用可 |
-| △ 未照合 | 76 | 定番文献。投稿前に DOI / 公式ページで巻号・頁を照合する |
+| ✓ 書誌確認済み | 32 | そのまま引用可 |
+| △ 未照合 | 77 | 定番文献。投稿前に DOI / 公式ページで巻号・頁を照合する |
 
 未照合のものは、いずれも分野の標準文献で著者・会議・年の取り違えは起きにくいが、**巻号と頁は必ず一次情報で確認する**。特に書籍（Fisher, Scheffé, Searle, Harvey, Box & Jenkins, Rasmussen & Williams）は版によって頁が変わる。
 

@@ -5,6 +5,8 @@
 [../2-Exp-41_direct_vs_residual_output_decomp.md](../2-Exp-41_direct_vs_residual_output_decomp.md)、
 [../proposal/direct_y_and_unified_encoder_decoder.md](../proposal/direct_y_and_unified_encoder_decoder.md)
 
+> **2026-12-08 追記。** 「本研究だけが基準値後の残差を対象にする」は**誤り**だった。Gür Ali & Pınar (2016)、Mihara (2026)、Ahnnaou et al. (2026) は基準予測の残差を、Jiménez-Varón et al. (2024) は functional ANOVA 後の残差を予測する。以下の比較は、この文書の表に挙げた文献の範囲に限って読む。2-Exp-41 の実測結果は変わらない。
+
 ## 0. この文書の結論
 
 近傍研究はすべて **$y$ そのものを再構成**している。本研究だけが**基準値後の残差**を対象にする。

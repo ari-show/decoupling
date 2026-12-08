@@ -3,14 +3,19 @@
 | ファイル | 内容 |
 |---|---|
 | [related_work_history.md](related_work_history.md) | 従来研究の系譜（8 期の時代区分）、系譜ごとの「何を分け、どこで保証するか」、related work 章の 8 段落設計、残っている調査課題 |
-| [references.md](references.md) | 参考文献 103 件の分野別リスト（層・本研究との関係・書誌確認状況つき） |
-| [references.bib](references.bib) | 上記 103 件の BibTeX。キーは references.md と一致 |
+| [references.md](references.md) | 参考文献 109 件の分野別リスト（層・本研究との関係・書誌確認状況つき） |
+| [references.bib](references.bib) | 上記 109 件の BibTeX。キーは references.md と一致 |
 | [anova_output_constraint_prior_work.md](anova_output_constraint_prior_work.md) | **本研究の方法そのものの先行例の精査**。出力成分への平均ゼロ制約は既存であることの確認、残る新規性の切り分け、本文の記述の修正案 |
 | [paper_map_direct_vs_residual.md](paper_map_direct_vs_residual.md) | **論文マップ**（問題設定 / 制約 / 水準の扱い / 検証 の 4 表）と、近傍研究が $y$ を再構成するのに本研究では成立しない理由（2-Exp-41 の実証と水準パラメータ数の議論） |
+| [paper_positioning_map.md](paper_positioning_map.md) | **ポジショニングマップ**（暫定版）、特徴群ごとの分類、再現実験の計画と子ブランチ |
+
+## 2026-12-08 追記: 「残差を対象にする」は新規性にできない
+
+追加した 6 件で、基準予測の残差を学習対象にする先行例（#104 は小売、#107 は naive 基準 + NN）と、functional ANOVA の後に残差を予測する時系列研究（#105, #106）を確認した。以下の本文で「残差を対象にすることが最も強い差分」と書いている箇所は、この追記を優先する。主張の候補は [paper_positioning_map.md](paper_positioning_map.md) の第 3 節にある。
 
 ## 現状
 
-- 2026-11-09 時点で 103 件を収集。本文で必ず引く `必須` 層が 39 件あり、「最低 30 本」の要件は満たしている。
+- 2026-11-09 時点で 103 件、2026-12-08 の追加で 109 件。本文で必ず引く `必須` 層が 42 件あり、「最低 30 本」の要件は満たしている。
 - うち 27 件は Web 検索で著者・会議・年（可能なら巻号頁）を照合済み。残り 76 件は分野の定番文献で、`references.bib` に `% TODO` を付けてある。投稿前に DOI で巻号・頁を照合する。
 
 ## 最重要: 新規性の記述を書き換える必要がある

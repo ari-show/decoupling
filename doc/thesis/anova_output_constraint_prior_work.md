@@ -2,6 +2,8 @@
 
 作成日: 2026-11-09
 
+> **2026-12-08 追記。** 下の表の「1. 強い baseline 後の residual を主対象にする（ここが最も強い差分）」は撤回する。Gür Ali & Pınar (2016)、Mihara (2026) などの先行例がある。[paper_positioning_map.md](paper_positioning_map.md) を参照。
+
 ## 結論（先に書く）
 
 **先行例は存在する。** したがって proposal の新規性 3 番
