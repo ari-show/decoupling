@@ -45,7 +45,7 @@ quadrantChart
 | 群 | 文献 | 分ける軸 | 学習 | 根拠にした範囲 | 再現 |
 |---|---|---|---|---|---|
 | A. 残差予測 | Gür Ali & Pınar 2016 | 分解しない | 回帰 + 情報共有 | 概要 | 未 |
-| A | Mihara 2026 | 分解しない | NN + naive 結合、罰則 | 本文 | 未 |
+| A | Mihara 2026 | 分解しない | NN + naive 結合、罰則 | 本文 | [実施済み](../../related-work/mihara-2026-naive-residual/README.md) |
 | A | Ahnnaou et al. 2026 | 分解しない | SARIMAX + グラフ | 検索結果の要約のみ | 保留（本文未入手） |
 | B. ANOVA × 時系列予測 | Jiménez-Varón et al. 2024 | 集団軸の ANOVA + 残差の FPCA | なし | 本文（再現時の記録） | 実施済み・未コミット |
 | B | Shang & Jiménez-Varón 2026 | 同上 + 関数因子モデル | なし | 概要 | 未 |
@@ -85,7 +85,7 @@ AI との対話で出た仮説案 H1〜H6 と、リポジトリの既存実験�
 | 順 | ブランチ | 確かめること |
 |---|---|---|
 | 済 | `related-work/jimenez-varon-2024-hdfts` | 非学習の functional ANOVA + FPCA |
-| 1 | `related-work/mihara-2026-naive-residual` | 残差結合と罰則だけで、提案手法の精度にどこまで届くか |
+| 済 | `related-work/mihara-2026-naive-residual` | 残差結合と罰則だけで、提案手法の精度にどこまで届くか |
 | 2 | `related-work/martens-yau-2020-neural-decomposition` | 最近傍の制約（積分ゼロのペナルティ）を本研究の軸に当てた場合 |
 | 3 | `related-work/lengerich-2020-purification` | 制約なしで学習して事後に純化すれば足りるか |
 | 4 | `related-work/park-2025-anova-tpnn` | 構造で保証する制約との差 |
@@ -94,5 +94,15 @@ AI との対話で出た仮説案 H1〜H6 と、リポジトリの既存実験�
 | 7 | `related-work/shang-2026-interpretable-fts` | B 群の後続手法の上乗せ |
 
 C 群は表データや生成モデルの手法なので、時系列の軸への対応づけが本研究側の解釈になる。各 README に「論文からの意図的な差分」を必ず書く。
+
+### 再現で分かったこと
+
+| 研究 | 未来日 MAE | 参考 |
+|---|---:|---|
+| Mihara 2026（DLinear (b) + 罰則） | 0.05879 | 学習設定を変えた DLinear 単体は 0.05771 |
+| 本研究 `output_decomp_centered` | 0.05719 | 2-Exp-52 |
+| 本研究 `unified_single_decoder` | 0.05342 | 2-Exp-52 |
+
+共変量も分解も使わない線形モデルが、`output_decomp_centered` の約 1% 差まで届く。精度の優位は主張の中心にしにくい。
 
 再現後、この文書の第 1 節の位置と第 2 節の「根拠にした範囲」「再現」を更新する。
