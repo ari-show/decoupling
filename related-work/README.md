@@ -9,3 +9,5 @@
 | ディレクトリ | 論文 | 手法 | 要点 |
 |---|---|---|---|
 | [jimenez-varon-2024-hdfts](jimenez-varon-2024-hdfts/README.md) | Jiménez-Varón, Sun & Shang (2024), JCGS | 関数 ANOVA で決定論成分を除き、残差を FPCA + 時系列外挿 | 論文手法の最良は未来日 MAE 0.05899（改善率 21.2%）。FPCA + AR は決定論成分に上乗せにならず、提案手法 0.05719・統一モデル 0.05342 に届かない |
+| [mihara-2026-naive-residual](mihara-2026-naive-residual/README.md) | Mihara (2026), 人工知能学会全国大会 | naive 予測と NN の残差結合 + 罰則 | 論文の傾向は再現。最良 0.05879 は提案手法 0.05719 に届かないが、DLinear 単体の設定次第で 0.05771 まで近づく |
+| [martens-yau-2020-neural-decomposition](martens-yau-2020-neural-decomposition/README.md) | Märtens & Yau (2020), AISTATS | 出力成分への積分ゼロ制約（ペナルティ） | 中心化とペナルティで予測精度は同等。成分回復は中心化が明確に良い（合成データの交互作用 corr 0.97 対 0.3〜0.6） |

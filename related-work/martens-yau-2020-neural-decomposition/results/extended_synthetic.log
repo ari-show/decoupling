@@ -1,0 +1,60 @@
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 104.36batch/s]
+seed 17 no_constraint   component_total_true_residual_mae 0.02352 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 105.73batch/s]
+seed 17 hard_centering  component_total_true_residual_mae 0.02884 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 111.83batch/s]
+seed 17 penalty_1       component_total_true_residual_mae 0.04509 ep 31 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 112.68batch/s]
+seed 17 penalty_100     component_total_true_residual_mae 0.21876 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 107.64batch/s]
+seed 17 mdmm            component_total_true_residual_mae 0.13974 ep 39 mu [10.59 37.98 20.74  7.07] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 106.07batch/s]
+seed 17 mdmm_eta10      component_total_true_residual_mae 0.20436 ep 3 mu [1.51 9.63 5.33 1.28] (1s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.96batch/s]
+seed 23 no_constraint   component_total_true_residual_mae 0.02386 ep 36 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.74batch/s]
+seed 23 hard_centering  component_total_true_residual_mae 0.02668 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.18batch/s]
+seed 23 penalty_1       component_total_true_residual_mae 0.04095 ep 38 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.86batch/s]
+seed 23 penalty_100     component_total_true_residual_mae 0.21235 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.76batch/s]
+seed 23 mdmm            component_total_true_residual_mae 0.36285 ep 3 mu [ 6.35 28.44 14.32  5.3 ] (1s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.32batch/s]
+seed 23 mdmm_eta10      component_total_true_residual_mae 0.20431 ep 3 mu [ 1.62 10.37  5.47  1.27] (1s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 145.49batch/s]
+seed 31 no_constraint   component_total_true_residual_mae 0.02377 ep 38 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 145.38batch/s]
+seed 31 hard_centering  component_total_true_residual_mae 0.02564 ep 38 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 138.34batch/s]
+seed 31 penalty_1       component_total_true_residual_mae 0.04328 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 136.23batch/s]
+seed 31 penalty_100     component_total_true_residual_mae 0.19727 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 136.65batch/s]
+seed 31 mdmm            component_total_true_residual_mae 0.14909 ep 40 mu [12.19 40.89 21.14  7.13] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 136.10batch/s]
+seed 31 mdmm_eta10      component_total_true_residual_mae 0.19255 ep 3 mu [ 1.87 10.    5.39  1.24] (1s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.11batch/s]
+seed 47 no_constraint   component_total_true_residual_mae 0.02424 ep 37 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 145.59batch/s]
+seed 47 hard_centering  component_total_true_residual_mae 0.02807 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.07batch/s]
+seed 47 penalty_1       component_total_true_residual_mae 0.05569 ep 30 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.84batch/s]
+seed 47 penalty_100     component_total_true_residual_mae 0.20030 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.67batch/s]
+seed 47 mdmm            component_total_true_residual_mae 0.15161 ep 40 mu [17.91 39.83 20.4   6.72] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 143.99batch/s]
+seed 47 mdmm_eta10      component_total_true_residual_mae 0.23137 ep 3 mu [2.06 9.46 5.59 1.31] (1s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.33batch/s]
+seed 59 no_constraint   component_total_true_residual_mae 0.02362 ep 38 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.49batch/s]
+seed 59 hard_centering  component_total_true_residual_mae 0.02472 ep 39 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 141.63batch/s]
+seed 59 penalty_1       component_total_true_residual_mae 0.03719 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.13batch/s]
+seed 59 penalty_100     component_total_true_residual_mae 0.19930 ep 40 mu [0. 0. 0. 0.] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.48batch/s]
+seed 59 mdmm            component_total_true_residual_mae 0.14361 ep 40 mu [11.72 40.83 21.19  7.05] (5s)
+residual test:   0%|          | 0/2 [00:00<?, ?batch/s]residual test: 100%|██████████| 2/2 [00:00<00:00, 142.48batch/s]
+seed 59 mdmm_eta10      component_total_true_residual_mae 0.19887 ep 3 mu [1.84 9.9  5.68 1.39] (1s)
