@@ -49,7 +49,7 @@ quadrantChart
 | A | Ahnnaou et al. 2026 | 分解しない | SARIMAX + グラフ | 検索結果の要約のみ | 保留（本文未入手） |
 | B. ANOVA × 時系列予測 | Jiménez-Varón et al. 2024 | 集団軸の ANOVA + 残差の FPCA | なし | 本文（再現時の記録） | 実施済み・未コミット |
 | B | Shang & Jiménez-Varón 2026 | 同上 + 関数因子モデル | なし | 概要 | 未 |
-| C. 識別できる加法分解 | Märtens & Yau 2020 | 潜在 × 共変量 | VAE、ペナルティ | 既存調査 | 未 |
+| C. 識別できる加法分解 | Märtens & Yau 2020 | 潜在 × 共変量 | VAE、ペナルティ | 既存調査 | [実施済み](../../related-work/martens-yau-2020-neural-decomposition/README.md)（制約の入れ方のみ。VAE は対象外） |
 | C | Lengerich et al. 2020 | 特徴量 | 事後の純化 | 既存調査 | 未 |
 | C | Park et al. 2025 (ANOVA-TPNN) | 特徴量 | 構造で保証 | 既存調査 | 未 |
 | D. 時系列の分解・分離表現 | Tonekaboni 2022 | local / global | VAE | 本研究の出発点 | 本研究内で比較済み |
@@ -86,7 +86,7 @@ AI との対話で出た仮説案 H1〜H6 と、リポジトリの既存実験�
 |---|---|---|
 | 済 | `related-work/jimenez-varon-2024-hdfts` | 非学習の functional ANOVA + FPCA |
 | 済 | `related-work/mihara-2026-naive-residual` | 残差結合と罰則だけで、提案手法の精度にどこまで届くか |
-| 2 | `related-work/martens-yau-2020-neural-decomposition` | 最近傍の制約（積分ゼロのペナルティ）を本研究の軸に当てた場合 |
+| 済 | `related-work/martens-yau-2020-neural-decomposition` | 最近傍の制約（積分ゼロのペナルティ）を本研究の軸に当てた場合 |
 | 3 | `related-work/lengerich-2020-purification` | 制約なしで学習して事後に純化すれば足りるか |
 | 4 | `related-work/park-2025-anova-tpnn` | 構造で保証する制約との差 |
 | 5 | `related-work/gur-ali-pinar-2016-two-stage` | 小売の二段階残差予測との差 |
@@ -102,6 +102,8 @@ C 群は表データや生成モデルの手法なので、時系列の軸への
 | Mihara 2026（DLinear (b) + 罰則） | 0.05879 | 学習設定を変えた DLinear 単体は 0.05771 |
 | 本研究 `output_decomp_centered` | 0.05719 | 2-Exp-52 |
 | 本研究 `unified_single_decoder` | 0.05342 | 2-Exp-52 |
+
+制約の入れ方（Märtens & Yau）: 本研究の軸では、構成的な中心化がペナルティ型（固定係数・乗数更新）より成分回復で良く、予測精度は同等かやや良かった。合成データで交互作用の相関は中心化 0.97、ペナルティ 0.3〜0.6、制約なし 0.18。ただし乗数の更新則は未調整で、強いペナルティの条件は学習不足の可能性がある。
 
 共変量も分解も使わない線形モデルが、`output_decomp_centered` の約 1% 差まで届く。精度の優位は主張の中心にしにくい。
 
