@@ -1,0 +1,18 @@
+{
+  "source_config": "configs/2-Exp-52_unified_future_horizon_freshretailnet.json",
+  "experiments": [
+    {
+      "name": "soft_penalty",
+      "type": "output_decomposition",
+      "center_components": false,
+      "use_interaction": true,
+      "loss_overrides": {"component_constraint_weight": 1.0}
+    },
+    {
+      "name": "hard_centering",
+      "type": "output_decomposition",
+      "center_components": true,
+      "use_interaction": true
+    }
+  ]
+}
