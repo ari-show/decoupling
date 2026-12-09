@@ -1,0 +1,89 @@
+{
+  "frn": {
+    "source_config": "configs/2-Exp-52_unified_future_horizon_freshretailnet.json",
+    "seeds": [
+      17,
+      23,
+      31,
+      47,
+      59
+    ],
+    "epochs": 240,
+    "patience": 24
+  },
+  "synthetic": {
+    "source_config": "configs/2-Exp-22_synthetic_difficulty_final.json",
+    "seeds": [
+      17,
+      23,
+      31,
+      47,
+      59
+    ],
+    "epochs": 40,
+    "patience": 8,
+    "note": "2-Exp-22 used 12 epochs; the penalty variants need longer"
+  },
+  "variants": [
+    {
+      "name": "no_constraint",
+      "center": false,
+      "penalty": 0.0,
+      "mdmm": false
+    },
+    {
+      "name": "hard_centering",
+      "center": true,
+      "penalty": 0.0,
+      "mdmm": false
+    },
+    {
+      "name": "penalty_1",
+      "center": false,
+      "penalty": 1.0,
+      "mdmm": false
+    },
+    {
+      "name": "penalty_10",
+      "center": false,
+      "penalty": 10.0,
+      "mdmm": false
+    },
+    {
+      "name": "penalty_100",
+      "center": false,
+      "penalty": 100.0,
+      "mdmm": false
+    },
+    {
+      "name": "mdmm",
+      "center": false,
+      "penalty": 1.0,
+      "mdmm": true,
+      "eta": 100.0
+    },
+    {
+      "name": "mdmm_eta10",
+      "center": false,
+      "penalty": 1.0,
+      "mdmm": true,
+      "eta": 10.0
+    }
+  ],
+  "frn_variants": [
+    "hard_centering",
+    "penalty_1",
+    "penalty_10",
+    "penalty_100",
+    "mdmm",
+    "mdmm_eta10"
+  ],
+  "synthetic_variants": [
+    "no_constraint",
+    "hard_centering",
+    "penalty_1",
+    "penalty_100",
+    "mdmm",
+    "mdmm_eta10"
+  ]
+}

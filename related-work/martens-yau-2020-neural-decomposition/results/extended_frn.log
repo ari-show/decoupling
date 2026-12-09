@@ -1,0 +1,60 @@
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test:  92%|█████████▏| 11/12 [00:00<00:00, 102.01batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 104.57batch/s]
+seed 17 hard_centering  future_corrected_cell_mae 0.05659 ep 223 mu [0. 0. 0. 0.] (138s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 137.32batch/s]
+seed 17 penalty_1       future_corrected_cell_mae 0.05608 ep 86 mu [0. 0. 0. 0.] (59s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 135.97batch/s]
+seed 17 penalty_10      future_corrected_cell_mae 0.05969 ep 104 mu [0. 0. 0. 0.] (69s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 132.01batch/s]
+seed 17 penalty_100     future_corrected_cell_mae 0.05905 ep 211 mu [0. 0. 0. 0.] (127s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 116.34batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 116.16batch/s]
+seed 17 mdmm            future_corrected_cell_mae 0.05936 ep 121 mu [35.19 99.97 19.52 13.97] (75s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 138.34batch/s]
+seed 17 mdmm_eta10      future_corrected_cell_mae 0.06044 ep 97 mu [ 3.34 11.75  3.56  1.79] (65s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 131.74batch/s]
+seed 23 hard_centering  future_corrected_cell_mae 0.05626 ep 239 mu [0. 0. 0. 0.] (123s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 140.61batch/s]
+seed 23 penalty_1       future_corrected_cell_mae 0.05815 ep 47 mu [0. 0. 0. 0.] (39s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 139.26batch/s]
+seed 23 penalty_10      future_corrected_cell_mae 0.06024 ep 83 mu [0. 0. 0. 0.] (58s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 136.60batch/s]
+seed 23 penalty_100     future_corrected_cell_mae 0.06021 ep 123 mu [0. 0. 0. 0.] (78s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 132.15batch/s]
+seed 23 mdmm            future_corrected_cell_mae 0.06026 ep 178 mu [ 33.99 240.67  27.87  23.12] (109s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 116.54batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 116.36batch/s]
+seed 23 mdmm_eta10      future_corrected_cell_mae 0.05847 ep 96 mu [ 3.63 21.68  4.91  2.8 ] (65s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 114.31batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 114.14batch/s]
+seed 31 hard_centering  future_corrected_cell_mae 0.05839 ep 188 mu [0. 0. 0. 0.] (108s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 127.71batch/s]
+seed 31 penalty_1       future_corrected_cell_mae 0.05760 ep 151 mu [0. 0. 0. 0.] (95s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 135.60batch/s]
+seed 31 penalty_10      future_corrected_cell_mae 0.05783 ep 239 mu [0. 0. 0. 0.] (129s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 125.10batch/s]
+seed 31 penalty_100     future_corrected_cell_mae 0.05910 ep 188 mu [0. 0. 0. 0.] (113s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 122.42batch/s]
+seed 31 mdmm            future_corrected_cell_mae 0.05911 ep 181 mu [ 51.66 105.62  19.76  10.61] (109s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test:  75%|███████▌  | 9/12 [00:00<00:00, 83.61batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 89.55batch/s]
+seed 31 mdmm_eta10      future_corrected_cell_mae 0.05624 ep 231 mu [ 7.02 13.97  5.77  3.56] (129s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 123.52batch/s]
+seed 47 hard_centering  future_corrected_cell_mae 0.05717 ep 164 mu [0. 0. 0. 0.] (99s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 124.91batch/s]
+seed 47 penalty_1       future_corrected_cell_mae 0.05700 ep 86 mu [0. 0. 0. 0.] (59s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 123.24batch/s]
+seed 47 penalty_10      future_corrected_cell_mae 0.05708 ep 115 mu [0. 0. 0. 0.] (73s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 125.05batch/s]
+seed 47 penalty_100     future_corrected_cell_mae 0.05767 ep 164 mu [0. 0. 0. 0.] (97s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 123.05batch/s]
+seed 47 mdmm            future_corrected_cell_mae 0.05871 ep 213 mu [ 45.92 317.58  35.42  31.69] (127s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 122.43batch/s]
+seed 47 mdmm_eta10      future_corrected_cell_mae 0.05822 ep 118 mu [ 4.68 30.44  5.57  3.25] (76s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 124.76batch/s]
+seed 59 hard_centering  future_corrected_cell_mae 0.05797 ep 155 mu [0. 0. 0. 0.] (94s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 126.05batch/s]
+seed 59 penalty_1       future_corrected_cell_mae 0.05782 ep 59 mu [0. 0. 0. 0.] (45s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 129.44batch/s]
+seed 59 penalty_10      future_corrected_cell_mae 0.05714 ep 178 mu [0. 0. 0. 0.] (107s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 131.91batch/s]
+seed 59 penalty_100     future_corrected_cell_mae 0.05895 ep 166 mu [0. 0. 0. 0.] (102s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 123.90batch/s]
+seed 59 mdmm            future_corrected_cell_mae 0.06044 ep 178 mu [ 46.43 125.58  24.37  19.76] (109s)
+residual test:   0%|          | 0/12 [00:00<?, ?batch/s]residual test: 100%|██████████| 12/12 [00:00<00:00, 125.03batch/s]
+seed 59 mdmm_eta10      future_corrected_cell_mae 0.06049 ep 235 mu [ 3.27 13.86  5.8   3.91] (127s)
