@@ -254,12 +254,19 @@ class OutputDecompositionResidualModel(nn.Module):
         use_interaction: bool = True,
         day_encoder: str = "gru",
         hour_encoder: str = "mlp",
+        history_head: str | None = None,
+        history_days: int | None = None,
+        history_width: int = 48,
     ):
         super().__init__()
+        if history_head not in {None, "full", "daymean"}:
+            raise ValueError(f"history_head must be None, 'full' or 'daymean', got {history_head!r}")
         self.days = days
         self.hours = hours
         self.center_components = center_components
         self.use_interaction = use_interaction
+        self.history_head = history_head
+        self.history_days = days if history_days is None else history_days
         self.global_encoder = GlobalEncoder(input_dim, hidden_dim, global_dim)
         self.day_encoder = DayEncoder(input_dim, hidden_dim, day_dim, architecture=day_encoder)
         self.hour_encoder = HourEncoder(input_dim, hidden_dim, hour_dim, architecture=hour_encoder)
@@ -268,6 +275,34 @@ class OutputDecompositionResidualModel(nn.Module):
         self.day_head = nn.Sequential(nn.Linear(day_dim, hidden_dim), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden_dim, 1))
         self.hour_head = nn.Sequential(nn.Linear(hour_dim, hidden_dim), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden_dim, 1))
         self.interaction_head = nn.Sequential(nn.Linear(interaction_dim, hidden_dim), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden_dim, 1))
+        # 2-Exp-60: reads the visible residual history directly into the global and hour components.
+        # Built last so that the other modules keep the same initial weights with and without it.
+        if history_head is not None:
+            self.history_net = nn.Sequential(
+                nn.Linear(self.history_days * hours, history_width),
+                nn.ReLU(),
+                nn.Linear(history_width, history_width),
+                nn.ReLU(),
+            )
+            self.history_out = nn.Linear(history_width, 1 + hours)
+            nn.init.zeros_(self.history_out.weight)
+            nn.init.zeros_(self.history_out.bias)
+
+    def _history(self, grid: torch.Tensor, mask_grid: torch.Tensor) -> torch.Tensor:
+        """Flattened visible-day residuals, stock-out cells filled with the same-hour mean.
+
+        ``daymean`` repeats that hourly mean for every day: same parameters, no day order.
+        """
+        value = grid[:, : self.history_days, :, 0]
+        observed = mask_grid[:, : self.history_days, :, 0]
+        series_mean = (value * observed).sum((1, 2)) / observed.sum((1, 2)).clamp_min(1)
+        count = observed.sum(1)
+        profile = torch.where(count > 0, (value * observed).sum(1) / count.clamp_min(1), series_mean[:, None])
+        if self.history_head == "daymean":
+            history = profile[:, None, :].expand_as(value)
+        else:
+            history = torch.where(observed > 0, value, profile[:, None, :])
+        return history.flatten(1)
 
     def encode(self, x: torch.Tensor, mask: torch.Tensor) -> dict[str, torch.Tensor]:
         grid = flatten_to_grid(x)
@@ -276,7 +311,7 @@ class OutputDecompositionResidualModel(nn.Module):
         z_day = self.day_encoder(grid, mask_grid)
         z_hour = self.hour_encoder(grid, mask_grid)
         z_interaction = self.interaction_encoder(z_day, z_hour)
-        return {
+        encoded = {
             "grid": grid,
             "mask_grid": mask_grid,
             "z_global": z_global,
@@ -284,6 +319,9 @@ class OutputDecompositionResidualModel(nn.Module):
             "z_hour": z_hour,
             "z_interaction": z_interaction,
         }
+        if self.history_head is not None:
+            encoded["history"] = self._history(grid, mask_grid)
+        return encoded
 
     def decode_from_encoded(self, encoded: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
         batch = encoded["grid"].shape[0]
@@ -291,6 +329,11 @@ class OutputDecompositionResidualModel(nn.Module):
         global_component = g_scalar.expand(batch, self.days, self.hours)
         day_component = self.day_head(encoded["z_day"]).squeeze(-1)[:, :, None].expand(batch, self.days, self.hours)
         hour_component = self.hour_head(encoded["z_hour"]).squeeze(-1)[:, None, :].expand(batch, self.days, self.hours)
+        # Latent-only decoding (swap and transfer diagnostics) passes no history and skips the path.
+        if self.history_head is not None and "history" in encoded:
+            extra = self.history_out(self.history_net(encoded["history"]))
+            global_component = global_component + extra[:, :1, None]
+            hour_component = hour_component + extra[:, None, 1:]
         if self.use_interaction:
             interaction_component = self.interaction_head(encoded["z_interaction"]).squeeze(-1)
         else:
