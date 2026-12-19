@@ -60,3 +60,4 @@
 | 2-Exp-57 | [2-Exp-57_interaction_cofiring_campaigns.md](2-Exp-57_interaction_cofiring_campaigns.md) | 交互作用成分の同時発火（同一商品・多店舗・同日）とキャンペーン列の対応。未使用系列・期間で再現し、上位は全店 1 日半額施策。記録列での説明は 1.5 割 |
 | 2-Exp-58 | [2-Exp-58_calendar_weekday_feature.md](2-Exp-58_calendar_weekday_feature.md) | 曜日特徴を窓内日番号から暦の曜日に修正したときの主結果・未来日結果への影響 |
 | 2-Exp-59 | [2-Exp-59_time_encoding_ablation.md](2-Exp-59_time_encoding_ablation.md) | 時刻表現（なし / 整数 / sin・cos）× 日エンコーダ（MLP / GRU）の分離。表現は全条件で効かず、構造は窓内で MLP、未来日で GRU が良い |
+| 2-Exp-60 | [2-Exp-60_history_head.md](2-Exp-60_history_head.md) | 未来日の弱点の切り分け。損失を未来日だけにしても改善せず、系列・時間帯成分への履歴経路で MAE 0.05719 → 0.05394（探索的、成功条件の事前登録なし） |
