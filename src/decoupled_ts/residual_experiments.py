@@ -221,6 +221,7 @@ def make_residual_model(config: dict[str, Any], variant: dict[str, Any], input_d
             day_encoder=day_encoder,
             hour_encoder=hour_encoder,
             history_head=variant.get("history_head"),
+            joint_profile=variant.get("joint_profile"),
             history_days=days - int(config.get("residual", {}).get("future_mask_days", 0)),
         )
     if variant["type"] == "unified_decomposition":
