@@ -61,3 +61,4 @@
 | 2-Exp-58 | [2-Exp-58_calendar_weekday_feature.md](2-Exp-58_calendar_weekday_feature.md) | 曜日特徴を窓内日番号から暦の曜日に修正したときの主結果・未来日結果への影響 |
 | 2-Exp-59 | [2-Exp-59_time_encoding_ablation.md](2-Exp-59_time_encoding_ablation.md) | 時刻表現（なし / 整数 / sin・cos）× 日エンコーダ（MLP / GRU）の分離。表現は全条件で効かず、構造は窓内で MLP、未来日で GRU が良い |
 | 2-Exp-60 | [2-Exp-60_history_head.md](2-Exp-60_history_head.md) | 未来日の弱点の切り分け。損失を未来日だけにしても改善せず、系列・時間帯成分への履歴経路で MAE 0.05719 → 0.05394（探索的、成功条件の事前登録なし） |
+| 2-Exp-61 | [2-Exp-61_joint_profile.md](2-Exp-61_joint_profile.md) | 24 時間の残差プロファイルを潜在表現（`z_global` / `z_hour`）に入れる。MAE 0.05719 → 0.05440、事前登録の「強い支持」。出力側経路 0.05394 に迫る |

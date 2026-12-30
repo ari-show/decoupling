@@ -257,10 +257,14 @@ class OutputDecompositionResidualModel(nn.Module):
         history_head: str | None = None,
         history_days: int | None = None,
         history_width: int = 48,
+        joint_profile: str | None = None,
     ):
         super().__init__()
         if history_head not in {None, "full", "daymean"}:
             raise ValueError(f"history_head must be None, 'full' or 'daymean', got {history_head!r}")
+        if joint_profile not in {None, "global", "hour", "both"}:
+            raise ValueError(f"joint_profile must be None, 'global', 'hour' or 'both', got {joint_profile!r}")
+        self.joint_profile = joint_profile
         self.days = days
         self.hours = hours
         self.center_components = center_components
@@ -287,6 +291,33 @@ class OutputDecompositionResidualModel(nn.Module):
             self.history_out = nn.Linear(history_width, 1 + hours)
             nn.init.zeros_(self.history_out.weight)
             nn.init.zeros_(self.history_out.bias)
+        # 2-Exp-61: the 24-hour visible residual profile is read jointly and enters the latents
+        # z_global / z_hour (not the output), so the decoder still sees only the embedding.
+        # Zero-initialised and built last, like the history path.
+        if joint_profile is not None:
+            self.profile_net = nn.Sequential(
+                nn.Linear(hours, history_width),
+                nn.ReLU(),
+                nn.Linear(history_width, history_width),
+                nn.ReLU(),
+            )
+            if joint_profile in {"global", "both"}:
+                self.profile_to_global = nn.Linear(history_width, global_dim)
+                nn.init.zeros_(self.profile_to_global.weight)
+                nn.init.zeros_(self.profile_to_global.bias)
+            if joint_profile in {"hour", "both"}:
+                self.profile_to_hour = nn.Linear(history_width, hours * hour_dim)
+                nn.init.zeros_(self.profile_to_hour.weight)
+                nn.init.zeros_(self.profile_to_hour.bias)
+
+    def _hourly_profile(self, grid: torch.Tensor, mask_grid: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Same-hour mean of the visible, observed residuals; hours never observed take the series mean."""
+        value = grid[:, : self.history_days, :, 0]
+        observed = mask_grid[:, : self.history_days, :, 0]
+        series_mean = (value * observed).sum((1, 2)) / observed.sum((1, 2)).clamp_min(1)
+        count = observed.sum(1)
+        profile = torch.where(count > 0, (value * observed).sum(1) / count.clamp_min(1), series_mean[:, None])
+        return profile, observed
 
     def _history(self, grid: torch.Tensor, mask_grid: torch.Tensor) -> torch.Tensor:
         """Flattened visible-day residuals, stock-out cells filled with the same-hour mean.
@@ -294,10 +325,7 @@ class OutputDecompositionResidualModel(nn.Module):
         ``daymean`` repeats that hourly mean for every day: same parameters, no day order.
         """
         value = grid[:, : self.history_days, :, 0]
-        observed = mask_grid[:, : self.history_days, :, 0]
-        series_mean = (value * observed).sum((1, 2)) / observed.sum((1, 2)).clamp_min(1)
-        count = observed.sum(1)
-        profile = torch.where(count > 0, (value * observed).sum(1) / count.clamp_min(1), series_mean[:, None])
+        profile, observed = self._hourly_profile(grid, mask_grid)
         if self.history_head == "daymean":
             history = profile[:, None, :].expand_as(value)
         else:
@@ -310,6 +338,13 @@ class OutputDecompositionResidualModel(nn.Module):
         z_global = self.global_encoder(grid, mask_grid)
         z_day = self.day_encoder(grid, mask_grid)
         z_hour = self.hour_encoder(grid, mask_grid)
+        if self.joint_profile is not None:
+            profile, _ = self._hourly_profile(grid, mask_grid)
+            shared = self.profile_net(profile)
+            if self.joint_profile in {"global", "both"}:
+                z_global = z_global + self.profile_to_global(shared)
+            if self.joint_profile in {"hour", "both"}:
+                z_hour = z_hour + self.profile_to_hour(shared).reshape(z_hour.shape)
         z_interaction = self.interaction_encoder(z_day, z_hour)
         encoded = {
             "grid": grid,
