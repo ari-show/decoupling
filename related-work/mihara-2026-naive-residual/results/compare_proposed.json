@@ -1,0 +1,64 @@
+{
+  "output_decomp_centered": {
+    "future_mae_mean": 0.05719185024499893,
+    "future_mae_sd": 0.0005887759122344944,
+    "paired": {
+      "daily7 - output_decomp_centered": [
+        0.004236003432775311,
+        0.003725965790769571,
+        0.004763462953715861
+      ],
+      "dlinear__plain - output_decomp_centered": [
+        0.0025842068962551867,
+        0.0021447263533959622,
+        0.0031703882804689607
+      ],
+      "dlinear__daily7__b+pen - output_decomp_centered": [
+        0.0015126123158681112,
+        0.0011367226498800492,
+        0.00198135721434089
+      ],
+      "meaninit__dlinear__plain - output_decomp_centered": [
+        0.0005821277707614219,
+        0.0001129960782737669,
+        0.0011937616339979381
+      ],
+      "patchtst__daily7__b+pen - output_decomp_centered": [
+        0.0017476220339335716,
+        0.0014183194033262118,
+        0.002157219471720018
+      ]
+    }
+  },
+  "unified_single_decoder": {
+    "future_mae_mean": 0.05342092290520668,
+    "future_mae_sd": 0.0001777695661538977,
+    "paired": {
+      "daily7 - unified_single_decoder": [
+        0.007870599455112417,
+        0.007311183832708559,
+        0.008403886109529763
+      ],
+      "dlinear__plain - unified_single_decoder": [
+        0.006218802918592293,
+        0.005747744339957713,
+        0.006776603762832104
+      ],
+      "dlinear__daily7__b+pen - unified_single_decoder": [
+        0.005147208338205217,
+        0.004715511566814896,
+        0.005647439969270266
+      ],
+      "meaninit__dlinear__plain - unified_single_decoder": [
+        0.004216723793098528,
+        0.0037397110255385263,
+        0.004838559894362008
+      ],
+      "patchtst__daily7__b+pen - unified_single_decoder": [
+        0.0053822180562706785,
+        0.005035308499962125,
+        0.005778263601349417
+      ]
+    }
+  }
+}
