@@ -220,6 +220,8 @@ def make_residual_model(config: dict[str, Any], variant: dict[str, Any], input_d
             use_interaction=bool(variant.get("use_interaction", True)),
             day_encoder=day_encoder,
             hour_encoder=hour_encoder,
+            history_head=variant.get("history_head"),
+            history_days=days - int(config.get("residual", {}).get("future_mask_days", 0)),
         )
     if variant["type"] == "unified_decomposition":
         return UnifiedDecompositionResidualModel(
@@ -259,6 +261,17 @@ def residual_loss(out: dict[str, torch.Tensor], rb: dict[str, torch.Tensor], con
     abs_loss = (torch.abs(error) * observed).sum() / observed.sum().clamp_min(1.0)
     total = abs_loss
     values = {"loss_residual_reconstruction": abs_loss.detach()}
+    cells = str(config["loss"].get("reconstruction_cells", "all"))
+    if cells not in {"all", "future"}:
+        raise ValueError(f"loss.reconstruction_cells must be 'all' or 'future', got {cells!r}")
+    if "future_cells" in rb:
+        future = observed * rb["future_cells"]
+        future_loss = (torch.abs(error) * future).sum() / future.sum().clamp_min(1.0)
+        values["loss_future_reconstruction"] = future_loss.detach()
+        if cells == "future":
+            total = future_loss
+    elif cells == "future":
+        raise ValueError("loss.reconstruction_cells='future' needs residual.future_mask_days > 0")
     residual_bias_weight = float(config["loss"].get("residual_bias_weight", 0.0))
     if residual_bias_weight > 0.0:
         residual_bias = torch.square((error * observed).sum() / observed.sum().clamp_min(1.0))
